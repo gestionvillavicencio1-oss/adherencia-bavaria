@@ -4694,7 +4694,18 @@
           <span id="indFileName" style="font-size:12px; color:var(--text-faint);">Ningún archivo elegido.</span>
         </div>
         <div id="indPreview"></div>
+      </div>
+      <div class="rv-card" style="margin-top:12px;">
+        <h5>Borrar los datos de un mes</h5>
+        <div class="rv-sub">Quita los indicadores y los 5 Porqués de ese mes en este CD (por ejemplo, los datos de ejemplo antes de cargar los reales). No se puede deshacer.</div>
+        <div class="descanso-card-row">
+          <input type="month" id="indBorrarMes" style="width:150px;">
+          <button class="btn-secondary" id="indBorrar" style="flex:none; padding:8px 14px; font-size:12px;">Borrar ese mes…</button>
+          <span id="indBorrarMsg" style="font-size:12px; color:var(--text-faint);"></span>
+        </div>
       </div>`;
+    document.getElementById('indBorrarMes').value = hoyBogota().slice(0, 7);
+    document.getElementById('indBorrar').onclick = borrarMesIndicadores;
     document.getElementById('indFechaDef').value = sumarDiasISO(hoyBogota(), -1);
     document.getElementById('indElegir').onclick = () => document.getElementById('indFile').click();
     document.getElementById('indFile').onchange = async (e) => {
@@ -4710,6 +4721,35 @@
       } catch (err){ console.error('No se pudo leer el Excel:', err); IND.up = null; box.innerHTML = '<div class="ind-warn">No pude leer ese archivo. Verifica que sea un Excel (.xlsx) sin contraseña.</div>'; }
       e.target.value = '';
     };
+  }
+  async function borrarMesIndicadores(){
+    const mes = document.getElementById('indBorrarMes').value;
+    const msg = document.getElementById('indBorrarMsg');
+    const btn = document.getElementById('indBorrar');
+    if (!/^\d{4}-\d{2}$/.test(mes)){ msg.textContent = 'Elige el mes.'; return; }
+    btn.disabled = true; msg.textContent = 'Buscando…';
+    try {
+      const [si, sp] = await Promise.all([
+        getDocs(query(colIndicadores, where('cd', '==', selectedCD), where('mes', '==', mes))),
+        getDocs(query(colPorques, where('cd', '==', selectedCD), where('mes', '==', mes))),
+      ]);
+      IND.lecturas += Math.max(1, si.size) + Math.max(1, sp.size);
+      if (!si.size && !sp.size){ msg.textContent = 'No hay nada cargado en ' + mes + '.'; return; }
+      if (!confirm(`¿Borrar ${si.size} registro(s) de indicadores y ${sp.size} 5 Porqués de ${mes} en el CD ${selectedCD}? No se puede deshacer.`)){ msg.textContent = ''; return; }
+      msg.textContent = 'Borrando…';
+      const refs = [...si.docs.map(d => doc(colIndicadores, d.id)), ...sp.docs.map(d => doc(colPorques, d.id))];
+      for (let i = 0; i < refs.length; i += 400){
+        const batch = writeBatch(db);
+        refs.slice(i, i + 400).forEach(r => batch.delete(r));
+        await batch.commit();
+      }
+      delete IND.cache[selectedCD + '|' + mes];
+      if (IND.up) IND.up.publicado = false;
+      msg.textContent = `Listo: se borraron ${si.size} de indicadores y ${sp.size} 5 Porqués de ${mes}.`;
+    } catch (e){
+      console.error('No se pudo borrar el mes:', e);
+      msg.textContent = 'No se pudo borrar completo. Vuelve a intentarlo.';
+    } finally { btn.disabled = false; }
   }
   function renderIndPreview(){
     const box = document.getElementById('indPreview');

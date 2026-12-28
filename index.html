@@ -851,6 +851,9 @@
   .fbar-chip:active{transform:scale(0.97);}
   .fbar-chip.on{border-color:#1f5fd6; color:#1f5fd6; font-weight:700; background:rgba(31,95,214,0.08);}
   .fbar-sum{font-size:12px; color:var(--text-faint);}
+  .hist-estado:empty{display:none;}
+  .hist-estado .hist-warn{color:var(--mid);}
+  .hist-estado b{color:var(--danger-text);}
   .fbar-hide{display:none !important;}
 
   .cal-top{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;}
@@ -1106,6 +1109,137 @@
     .form-panel{ padding:28px 20px !important; }
     .form-title{ font-size:22px; }
   }
+  /* ---------- Personas: mover, quitar y poner ---------- */
+  #tabColaboradores [hidden]{display:none !important;}
+  .pv-msg{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px; padding:10px 14px; border-radius:12px; font-size:13px; background:color-mix(in srgb, var(--ok) 12%, var(--surface)); border:1px solid color-mix(in srgb, var(--ok) 35%, var(--border)); color:var(--text);}
+  .pv-msg.err{background:color-mix(in srgb, var(--danger) 10%, var(--surface)); border-color:color-mix(in srgb, var(--danger) 35%, var(--border));}
+  .pv-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; padding:10px 14px; border-radius:12px; background:var(--surface-2); border:1.5px solid var(--border); font-size:13px; position:sticky; top:8px; z-index:5;}
+  .pv-bar .btn-secondary{flex:none; padding:7px 14px; font-size:12px;}
+  .pv-link{background:none; border:0; color:var(--brand); font-size:12.5px; font-family:inherit; cursor:pointer; text-decoration:underline; padding:4px 6px;}
+  .pv-chk{width:16px; height:16px; accent-color:var(--brand); cursor:pointer;}
+  .pb-grid{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px, 1fr); gap:14px; overflow-x:auto; padding-bottom:10px; align-items:start;}
+  .pb-col{background:var(--surface-2); border:1.5px solid var(--border); border-radius:14px; display:flex; flex-direction:column; min-height:200px; max-height:68vh; transition:border-color .15s, background .15s;}
+  .pb-col.over{border-color:var(--brand); background:color-mix(in srgb, var(--brand) 9%, var(--surface-2));}
+  .pb-col.fuera{opacity:.92; border-style:dashed;}
+  .pb-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:11px 13px 8px; font-size:13px; font-weight:600;}
+  .pb-head span{font-size:11.5px; font-weight:500; color:var(--text-faint);}
+  .pb-list{padding:0 8px 10px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:60px;}
+  .pb-card{background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:8px 10px; cursor:grab; font-size:12.5px; user-select:none; display:flex; gap:8px; align-items:flex-start;}
+  .pb-card:active{cursor:grabbing;}
+  .pb-card.sel{border-color:var(--brand); box-shadow:0 0 0 2px color-mix(in srgb, var(--brand) 24%, transparent);}
+  .pb-card.dragging{opacity:.45;}
+  .pb-card b{font-weight:600; display:block; line-height:1.25;}
+  .pb-card small{display:block; color:var(--text-faint); font-size:11px; margin-top:1px;}
+  .pb-card .pb-edit{margin-left:auto; flex:none; border:0; background:none; color:var(--text-faint); cursor:pointer; font-size:13px; padding:0 2px;}
+  .pb-card .pb-edit:hover{color:var(--brand);}
+  .pb-empty{font-size:12px; color:var(--text-faint); padding:14px 6px; text-align:center;}
+  .pm-prev{margin-top:6px; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); font-size:12.5px; line-height:1.55;}
+  .pm-prev ul{margin:6px 0 0; padding-left:18px; color:var(--text-dim);}
+  .pm-prev .pm-warn{margin-top:8px; color:var(--mid);}
+  .pm-prev .pm-delta{margin-top:8px; font-weight:600;}
+  .modal-field input[type="date"]{width:100%; background:var(--surface-2); border:1.5px solid var(--border); border-radius:10px; padding:9px 12px; font-size:13.5px; color:var(--text); font-family:inherit;}
+  .pv-hist-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 12px;}
+  @media (max-width:700px){ .pb-grid{grid-auto-flow:row; grid-auto-columns:auto;} .pb-col{max-height:none;} }
+
+  /* ============ Indicadores diarios (admin + Mi indicador + 5 Porqués) ============ */
+  .ind-kpis{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; margin:4px 0 16px;}
+  .ind-kpi{background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:14px 16px; cursor:pointer; text-align:left; font-family:inherit; color:var(--text); transition:border-color .15s, transform .15s;}
+  .ind-kpi:hover{border-color:var(--brand);}
+  .ind-kpi.sel{border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);}
+  .ind-kpi .l{font-size:12px; color:var(--text-dim); font-weight:600; min-height:30px;}
+  .ind-kpi .v{font-family:'Fraunces',Georgia,serif; font-size:26px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums;}
+  .ind-kpi .v small{font-family:inherit; font-size:12px; color:var(--text-faint); font-weight:500;}
+  .ind-kpi .r{font-size:11.5px; color:var(--text-faint); margin-top:2px;}
+  .ind-kpi.rojo .v{color:var(--danger-text);} .ind-kpi.verde .v{color:var(--ok);}
+  .ind-chart{background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:14px 16px 8px; margin-bottom:16px;}
+  .ind-chart h4{margin:0 0 6px; font-size:13px; font-weight:600;}
+  .ind-chart svg{width:100%; height:auto; display:block;}
+  .ind-chart .bar{fill:var(--brand); opacity:.55; cursor:pointer;} .ind-chart .bar.hoy{opacity:1;} .ind-chart .bar.cero{fill:var(--ok); opacity:.5;}
+  .ind-chart text{fill:var(--text-faint); font-size:11px; font-family:inherit;}
+  #indResumen select,#indResumen input[type=month]{font-family:inherit; font-size:12.5px; padding:6px 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text);}
+  .ind-chart .gl{stroke:var(--border); stroke-width:1;}
+  .ind-cell{font-variant-numeric:tabular-nums; text-align:center;}
+  .ind-cell.rojo{color:var(--danger-text); font-weight:700; background:rgba(232,67,47,0.07);}
+  .ind-cell.verde{color:var(--ok);}
+  .ind-cell small{display:block; font-size:10.5px; font-weight:600; margin-top:2px;}
+  .ind-pq{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:20px; border:1px solid var(--border); color:var(--text-dim); background:var(--surface-2);}
+  .ind-pq.enviado,.ind-pq.reclamo{color:var(--mid); border-color:rgba(194,143,0,.4); background:rgba(242,183,5,.1);}
+  .ind-pq.aprobado,.ind-pq.cerrado{color:var(--ok); border-color:rgba(124,214,138,.4); background:rgba(124,214,138,.1);}
+  .ind-pq.devuelto{color:var(--danger-text); border-color:rgba(232,67,47,.35); background:rgba(232,67,47,.08);}
+  .ind-pq.vacio{color:var(--danger-text); border-color:rgba(232,67,47,.35); background:transparent;}
+  .ind-up-table input,.ind-up-table select{font-family:inherit; font-size:12.5px; padding:5px 7px; border-radius:7px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); max-width:100%;}
+  .ind-up-table input[type=number]{width:74px;}
+  .ind-warn{font-size:12.5px; color:var(--mid); background:rgba(242,183,5,.08); border:1px solid rgba(194,143,0,.3); border-radius:10px; padding:8px 12px; margin:8px 0;}
+  .ind-ok-msg{font-size:13px; color:var(--ok); background:rgba(124,214,138,.1); border:1px solid rgba(124,214,138,.35); border-radius:10px; padding:10px 14px; margin:10px 0;}
+  .ind-meter{font-size:11.5px; color:var(--text-faint);}
+  .rv-card{background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:12px;}
+  .rv-card h5{margin:0 0 2px; font-size:14px;}
+  .rv-card .rv-sub{font-size:12px; color:var(--text-faint); margin-bottom:8px;}
+  .rv-chain{margin:8px 0; padding:0; list-style:none; counter-reset:pq;}
+  .rv-chain li{position:relative; padding:6px 10px 6px 22px; font-size:13px; border-left:2px solid var(--border); margin-left:10px; counter-increment:pq;}
+  .rv-chain li::before{content:counter(pq); position:absolute; left:-11px; top:6px; width:20px; height:20px; border-radius:50%; background:var(--surface-3); color:var(--text-dim); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .rv-chain li.raiz{border-left-color:var(--brand); background:color-mix(in srgb, var(--brand) 8%, transparent); border-radius:0 8px 8px 0;}
+  .rv-crit{display:grid; gap:6px; margin:10px 0; font-size:12.5px;}
+  .rv-crit label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+  .rv-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;}
+  .rv-actions textarea{flex:1 1 240px; min-height:38px; font-family:inherit; font-size:13px; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); resize:vertical;}
+  .rv-score{font-size:12px; font-weight:700; color:var(--text-dim);}
+  .modal-box.wide{max-width:760px; width:94vw; max-height:88vh; overflow:auto;}
+
+  /* --- Mi indicador (pantalla pública, pensada para el celular) --- */
+  #screenIndicador{ align-items:flex-start; justify-content:center; padding:24px 14px 60px; overflow-y:auto; }
+  .mi-card{background:var(--surface); border:1.5px solid var(--border); border-radius:20px; padding:30px 22px 24px; max-width:480px; width:100%; box-shadow:0 40px 90px -30px rgba(0,0,0,.45); position:relative;}
+  .mi-card .consulta-back{top:16px; left:16px;}
+  .mi-head{margin:22px 0 4px; text-align:left;}
+  .mi-head h1{font-family:'Fraunces',Georgia,serif; font-size:21px; font-weight:600; margin:0;}
+  .mi-head p{margin:2px 0 0; font-size:12.5px; color:var(--text-faint);}
+  .mi-sec{font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; color:var(--text-faint); margin:20px 0 8px; text-align:left;}
+  .mi-tile{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--border); border-radius:14px; margin-bottom:8px; text-align:left; background:var(--surface-2);}
+  .mi-tile .nm{flex:1; min-width:0;} .mi-tile .nm b{display:block; font-size:13.5px;} .mi-tile .nm span{font-size:11.5px; color:var(--text-faint);}
+  .mi-tile .val{font-family:'Fraunces',Georgia,serif; font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; line-height:1.1;}
+  .mi-tile .val small{display:block; font-family:inherit; font-size:10.5px; font-weight:700; letter-spacing:.02em;}
+  .mi-tile.verde{border-color:rgba(124,214,138,.4);} .mi-tile.verde .val{color:var(--ok);}
+  .mi-tile.rojo{border-color:rgba(232,67,47,.45); background:rgba(232,67,47,.06);} .mi-tile.rojo .val{color:var(--danger-text);}
+  .mi-hist{display:flex; align-items:center; gap:10px; margin:0 0 8px; text-align:left;}
+  .mi-hist .t{flex:0 0 118px; font-size:12px; color:var(--text-dim); font-weight:600; line-height:1.2;}
+  .mi-dots{display:flex; gap:3px; flex-wrap:wrap; flex:1;}
+  .mi-dot{width:14px; height:14px; border-radius:4px; background:var(--surface-3);} .mi-dot.v{background:var(--ok); opacity:.8;} .mi-dot.r{background:var(--danger);} .mi-dot.last{outline:2px solid var(--brand); outline-offset:1px;}
+  .mi-ev{border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:8px; text-align:left;}
+  .mi-ev b{font-size:13.5px;} .mi-ev .s{font-size:12px; color:var(--text-faint); margin:2px 0 8px;}
+  .mi-ev .note{font-size:12px; background:var(--surface-2); border-radius:9px; padding:8px 10px; margin-bottom:8px; color:var(--text-dim);}
+  .mi-btn{width:100%; padding:12px; border-radius:11px; border:0; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; background:linear-gradient(135deg,var(--red-2),var(--red)); color:#fff;}
+  .mi-btn.sec{background:var(--surface-2); color:var(--text); border:1.5px solid var(--border);}
+  .mi-btn:disabled{opacity:.45; cursor:not-allowed;}
+  .mi-note{font-size:12px; color:var(--text-faint); text-align:center; margin-top:14px; line-height:1.5;}
+
+  /* --- Asistente 5 Porqués --- */
+  .pq-overlay{position:fixed; inset:0; z-index:1200; background:rgba(5,12,28,.62); display:flex; align-items:flex-end; justify-content:center; backdrop-filter:blur(3px);}
+  .pq-sheet{background:var(--surface); width:100%; max-width:520px; max-height:94vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:20px 20px 26px; box-shadow:0 -20px 60px rgba(0,0,0,.4); text-align:left;}
+  @media (min-width:640px){ .pq-overlay{align-items:center;} .pq-sheet{border-radius:22px; max-height:88vh;} }
+  .pq-top{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .pq-top .x{margin-left:auto; background:none; border:0; color:var(--text-faint); font-size:22px; cursor:pointer; line-height:1;}
+  .pq-prog{display:flex; gap:4px; flex:1;} .pq-prog i{flex:1; height:5px; border-radius:3px; background:var(--surface-3);} .pq-prog i.on{background:var(--brand);}
+  .pq-sheet h2{font-family:'Fraunces',Georgia,serif; font-size:19px; margin:4px 0 6px; font-weight:600;}
+  .pq-sheet .lead{font-size:13px; color:var(--text-dim); line-height:1.5; margin:0 0 12px;}
+  .pq-fact{background:var(--surface-2); border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:12px; line-height:1.45;}
+  .pq-fact b{font-variant-numeric:tabular-nums;}
+  .pq-chain{margin:0 0 12px; padding:0; list-style:none; font-size:12.5px;}
+  .pq-chain li{padding:6px 10px; border-left:3px solid var(--border); margin-bottom:4px; color:var(--text-dim); background:var(--surface-2); border-radius:0 8px 8px 0;}
+  .pq-chain li b{color:var(--text);}
+  .pq-sheet textarea,.pq-sheet input[type=text],.pq-sheet input[type=date]{width:100%; font-family:inherit; font-size:15px; padding:11px 12px; border-radius:11px; border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);}
+  .pq-sheet textarea{min-height:92px; resize:vertical;}
+  .pq-sheet label.f{display:block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text-faint); margin:12px 0 5px;}
+  .pq-tip{font-size:12px; color:var(--text-faint); margin:6px 0 0; line-height:1.45;}
+  .pq-warn{font-size:12.5px; color:var(--mid); background:rgba(242,183,5,.09); border:1px solid rgba(194,143,0,.3); border-radius:10px; padding:8px 11px; margin-top:8px;}
+  .pq-err{font-size:12.5px; color:var(--danger-text); margin-top:8px;}
+  .pq-row{display:flex; gap:10px; margin-top:16px;} .pq-row .mi-btn{flex:1;}
+  .pq-check{display:flex; gap:10px; align-items:flex-start; font-size:13px; margin-top:12px; line-height:1.4; cursor:pointer;}
+  .pq-check input{margin-top:3px; width:18px; height:18px; flex:none;}
+  .pq-back{background:none; border:0; color:var(--text-faint); font-family:inherit; font-size:12.5px; cursor:pointer; text-decoration:underline; margin-top:10px; display:block; text-align:center; width:100%;}
+  .pq-reverse{border-left:3px solid var(--brand); padding:8px 12px; background:color-mix(in srgb, var(--brand) 7%, transparent); border-radius:0 10px 10px 0; font-size:12.5px; color:var(--text-dim); line-height:1.55;}
+  .mi-card #miForm{text-align:center;}
+  #miMsg .msg{font-size:13.5px; margin-top:14px; padding:10px 12px; border-radius:10px; text-align:left;}
+  #miMsg .msg.err{background:rgba(244,148,138,0.12); color:var(--danger-text); border:1px solid rgba(244,148,138,0.3);}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1141,6 +1275,17 @@
     <div class="qr-main-text">
       <div class="qr-main-title">Mi código QR</div>
       <div class="qr-main-sub">Consulta tu carné digital con tu número de cédula — sin necesidad de usuario ni contraseña.</div>
+    </div>
+    <div class="qr-main-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </button>
+
+  <button class="qr-main-btn" id="btnAbrirIndicador" style="margin-top:-12px;">
+    <div class="qr-main-icon">
+      <svg class="qr-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold-ink);"><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg>
+    </div>
+    <div class="qr-main-text">
+      <div class="qr-main-title">Mi indicador</div>
+      <div class="qr-main-sub">Mira cómo van tus indicadores del día y, si te toca, responde el 5 Porqués. Solo con tu cédula.</div>
     </div>
     <div class="qr-main-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
   </button>
@@ -1199,6 +1344,26 @@
       <div class="consulta-note">Este código solo sirve para que tu líder marque tu asistencia. No comparte ningún otro dato tuyo.</div>
       <button class="consulta-otra" id="btnConsultaOtra">Consultar otra cédula</button>
     </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PANTALLA — Mi indicador (sin login, solo cédula)               -->
+<!-- ============================================================ -->
+<div class="screen" id="screenIndicador" hidden>
+  <div class="mi-card">
+    <button class="consulta-back" id="btnMiVolver">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Volver
+    </button>
+    <div id="miForm">
+      <h1 class="consulta-title">Mi indicador</h1>
+      <p class="consulta-sub">Escribe tu número de cédula para ver cómo van tus indicadores y, si te toca, responder el 5 Porqués.</p>
+      <div class="modal-field"><label>Número de cédula</label><input type="text" id="miCedula" inputmode="numeric" placeholder="Ej. 1121930497" autocomplete="off"></div>
+      <button class="btn-add" id="miBuscar" style="width:100%; justify-content:center; padding:13px;">Ver mis indicadores</button>
+      <div id="miMsg"></div>
+    </div>
+    <div id="miResult" hidden></div>
   </div>
 </div>
 
@@ -1311,18 +1476,36 @@
 
   <div class="admin-tabs">
     <button class="admin-tab active" data-tab="tabRutinas">Rutinas</button>
-    <button class="admin-tab" data-tab="tabColaboradores">Colaboradores</button>
+    <button class="admin-tab" data-tab="tabColaboradores">Personas</button>
     <button class="admin-tab" data-tab="tabCarnesQr">Carnés QR</button>
     <button class="admin-tab" data-tab="tabMarcarAsistencia">Marcar asistencia</button>
     <button class="admin-tab" data-tab="tabUsuarios">Usuarios del sistema</button>
     <button class="admin-tab" data-tab="tabTurnos">Turnos rotativos A/B/C</button>
     <button class="admin-tab" data-tab="adhHub" data-report-visible="1">Adherencia</button>
+    <button class="admin-tab" data-tab="tabIndicadores">Indicadores</button>
     <button class="admin-tab" data-tab="tabEncuestas" data-report-visible="1">Encuestas ABI</button>
     <button class="admin-tab" data-tab="tabCargues" data-cargue="people torre">Cargues</button>
     <button class="admin-tab" data-tab="tabAsignacionNominas" data-cargue="reparto" data-cargue-only="1">Asignación NOMINAS</button>
   </div>
 
   <div class="admin-body">
+
+    <!-- =============== TAB: Indicadores diarios =============== -->
+    <div class="admin-tab-panel" id="tabIndicadores" hidden>
+      <div class="section-head">
+        <div class="section-title">Indicadores diarios</div>
+        <div class="filters">
+          <div class="seg" id="indSeg" role="tablist" aria-label="Indicadores" style="--n:3; --i:0;">
+            <button role="tab" data-ind-sub="resumen" class="on">Resumen</button>
+            <button role="tab" data-ind-sub="cargar">Cargar</button>
+            <button role="tab" data-ind-sub="porques">5 Porqués</button>
+          </div>
+        </div>
+      </div>
+      <div id="indResumen"></div>
+      <div id="indCargar" hidden></div>
+      <div id="indPorques" hidden></div>
+    </div>
 
     <!-- =============== TAB: Rutinas =============== -->
     <div class="admin-tab-panel" id="tabRutinas">
@@ -1384,7 +1567,20 @@
     <!-- =============== TAB: Colaboradores (editor) =============== -->
     <div class="admin-tab-panel" id="tabColaboradores" hidden>
       <div class="section-head">
-        <div class="section-title">Base de colaboradores</div>
+        <div class="section-title">Personas</div>
+        <div class="filters">
+          <div class="seg" id="pvSeg" role="tablist" aria-label="Vista de personas" style="--n:3; --i:0;">
+            <button role="tab" data-pv-vista="base" class="on">Tabla</button>
+            <button role="tab" data-pv-vista="tablero">Tablero</button>
+            <button role="tab" data-pv-vista="historial">Historial</button>
+          </div>
+        </div>
+      </div>
+      <div id="pvMsg" class="pv-msg" hidden></div>
+      <div id="pvBar" class="pv-bar" hidden></div>
+      <div id="pvBase">
+      <div class="section-head">
+        <div class="section-title" style="font-size:15px;">Base de colaboradores</div>
         <div class="filters">
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1423,10 +1619,50 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Colaborador</th><th>Cédula</th><th>Cargo</th><th>CD</th><th>Grupo</th><th>Pilar</th><th>Rutinas</th><th>Estado</th><th></th></tr>
+            <tr><th style="width:28px;"><input type="checkbox" class="pv-chk" id="pvSelAll" aria-label="Elegir todas las personas de la tabla"></th><th>Colaborador</th><th>Cédula</th><th>Cargo</th><th>CD</th><th>Grupo</th><th>Zona / turno</th><th>Pilar</th><th>Rutinas</th><th>Estado</th><th></th></tr>
           </thead>
           <tbody id="colabBody"></tbody>
         </table>
+      </div>
+      </div>
+
+      <div id="pvTablero" hidden>
+        <div class="section-head">
+          <div class="section-title" style="font-size:15px;">Tablero de personas</div>
+          <div class="filters">
+            <div class="seg" id="pvGrupoSeg" role="tablist" aria-label="Grupo" style="--n:3; --i:0;">
+              <button role="tab" data-pv-grupo="UC" class="on">UC</button>
+              <button role="tab" data-pv-grupo="OL">OL</button>
+              <button role="tab" data-pv-grupo="ABI">ABI</button>
+            </div>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="pvQ" placeholder="Cédula o nombre…">
+            </div>
+          </div>
+        </div>
+        <p class="hint-note" id="pvTabHint"></p>
+        <div class="pb-grid" id="pbGrid"></div>
+      </div>
+
+      <div id="pvHistorial" hidden>
+        <div class="section-head">
+          <div class="section-title" style="font-size:15px;">Historial de movimientos</div>
+          <div class="filters">
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="pvHistQ" placeholder="Cédula o nombre…">
+            </div>
+            <button class="btn-secondary" id="pvUndoBtn" style="flex:none; padding:8px 14px; font-size:12px;">Deshacer último lote</button>
+          </div>
+        </div>
+        <p class="hint-note" id="pvUndoInfo"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Desde</th><th>Persona</th><th>Cambio</th><th>Motivo</th><th>Hecho por</th><th>Registrado</th><th></th></tr></thead>
+            <tbody id="pvHistBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -1894,6 +2130,9 @@
         <div class="av" id="leaderAvatar">CM</div>
         <div><b id="leaderName">Catalina Mancilla</b><span id="leaderRole">Supervisor</span></div>
       </div>
+      <button class="btn-icon" id="btnLeaderPorques" title="5 Porqués por revisar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      </button>
       <button class="btn-icon" id="btnLeaderAbi" title="Encuesta ABI" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       </button>
@@ -2101,7 +2340,7 @@
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
   import {
     getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
-    addDoc, onSnapshot, query, where, getCountFromServer
+    addDoc, onSnapshot, query, where, getCountFromServer, writeBatch, arrayUnion
   } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
 
   // =====================================================================
@@ -2226,53 +2465,434 @@
   // día (cambios de turno, reconexiones), esto es lo que dispara las lecturas.
   // Ahora se filtran con where('cd', '==', selectedCD): cada sesión solo paga
   // por los documentos de su propio CD.
+  // ================= Historial con caché local (blindaje de lecturas de Firebase) =================
+  // Antes, cada inicio de sesión abría oyentes sobre TODO el historial del CD
+  // (asistencias, designados, descanso efectivo): decenas de miles de lecturas
+  // por ingreso, que es lo que agotó la cuota diaria del plan gratuito. Ahora:
+  //   - Líder / auditor: solo el día de hoy (y mañana UTC) de asistencias y designados.
+  //   - Admin / visor / cargue: ventana "en vivo" de pocos días + historial de días
+  //     ya cerrados guardado en IndexedDB de ESTE equipo. El historial se baja una
+  //     sola vez (de lo más reciente hacia atrás, reanudable); luego cada ingreso
+  //     solo lee la ventana en vivo y los días nuevos que se cerraron.
+  // Los arreglos globales (ATTENDANCE_LOG, DESIGNATION_LOG, DESCANSO_*) siguen
+  // siendo los mismos: el resto de la app no cambia.
+  const HIST = (() => {
+    const VER = 1;
+    const LIVE_ATRAS = 2;          // admin: días anteriores a hoy que se mantienen en vivo
+    const BLOQUE = 30;             // máx. valores de un filtro 'in' en Firestore
+    const MAX_DIAS_ATRAS = 800;    // tope de retroceso del historial
+    const VACIOS_PARA_TERMINAR = 90; // 90 días seguidos sin datos = ya no hay más historial
+    const COLS = ['asistencias', 'designados', 'descansoEfectivo'];
+    const refs = { asistencias: colAsistencias, designados: colDesignados, descansoEfectivo: colDescansoEfectivo };
+    const S = {
+      activo: false, gen: 0, clave: '', cd: null, nivel: null, hoy: '', ventana: [],
+      dias: new Map(),       // fecha -> { asistencias: Map(id->data), designados: Map, descansoEfectivo: Map }
+      meta: null,            // { v, desde, hasta, completo, actualizado }  (cobertura contigua de días cerrados)
+      estado: 'inactivo',    // inactivo | vivo | cargando | listo | cuota | error
+      detalle: '', lecturas: 0, unsubs: [], persistente: true, sinIn: false,
+    };
+
+    // ---------- IndexedDB mínimo (clave -> valor) ----------
+    let idbP = null;
+    function idb(){
+      if (!idbP) idbP = new Promise(res => {
+        try {
+          if (!window.indexedDB) return res(null);
+          const r = indexedDB.open('adhCache', 1);
+          r.onupgradeneeded = () => { r.result.createObjectStore('kv'); };
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => res(null);
+          r.onblocked = () => res(null);
+        } catch (e){ res(null); }
+      });
+      return idbP;
+    }
+    async function kvLeer(prefijo){
+      const d = await idb(); if (!d) return null;
+      return new Promise(res => {
+        try {
+          const out = [];
+          const rq = d.transaction('kv', 'readonly').objectStore('kv').openCursor(IDBKeyRange.bound(prefijo, prefijo + '\uffff'));
+          rq.onsuccess = () => { const c = rq.result; if (c){ out.push([c.key, c.value]); c.continue(); } else res(out); };
+          rq.onerror = () => res(null);
+        } catch (e){ res(null); }
+      });
+    }
+    async function kvEscribir(pares, borrar){
+      const d = await idb(); if (!d) return false;
+      return new Promise(res => {
+        try {
+          const tx = d.transaction('kv', 'readwrite'); const st = tx.objectStore('kv');
+          (borrar || []).forEach(k => st.delete(k));
+          pares.forEach(([k, v]) => st.put(v, k));
+          tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false);
+        } catch (e){ res(false); }
+      });
+    }
+    async function kvBorrarPrefijo(prefijo){
+      const d = await idb(); if (!d) return;
+      return new Promise(res => {
+        try {
+          const tx = d.transaction('kv', 'readwrite');
+          tx.objectStore('kv').delete(IDBKeyRange.bound(prefijo, prefijo + '\uffff'));
+          tx.oncomplete = () => res(); tx.onerror = tx.onabort = () => res();
+        } catch (e){ res(); }
+      });
+    }
+    const kDia = (f) => `d|${S.cd}|${f}`;
+    const kMeta = () => `m|${S.cd}|`;
+
+    // ---------- Almacén en memoria ----------
+    function dia(f){
+      let x = S.dias.get(f);
+      if (!x){ x = { asistencias: new Map(), designados: new Map(), descansoEfectivo: new Map() }; S.dias.set(f, x); }
+      return x;
+    }
+    function fijar(col, f, docs){ dia(f)[col] = new Map(docs); }
+    function reconstruir(){
+      const fechas = [...S.dias.keys()].sort();
+      ATTENDANCE_LOG.length = 0; DESIGNATION_LOG.length = 0;
+      DESCANSO_EFECTIVO_LOG.length = 0; INCAPACIDADES_LOG.length = 0; DESCANSO_CARGAS.clear();
+      for (const f of fechas){
+        const d = S.dias.get(f);
+        d.asistencias.forEach(x => ATTENDANCE_LOG.push(x));
+        d.designados.forEach(x => DESIGNATION_LOG.push(x));
+        d.descansoEfectivo.forEach(x => {
+          if (x.tipo === 'carga') DESCANSO_CARGAS.set(x.fecha, x);
+          else if (x.tipo === 'incapacidad') INCAPACIDADES_LOG.push(x);
+          else DESCANSO_EFECTIVO_LOG.push(x);
+        });
+      }
+    }
+    function avisar(){ liveRefreshCallbacks.asistencias.forEach(fn => { try { fn(); } catch (e){} }); }
+    let tAviso = 0, tTimer = null;
+    function avisarSuave(){ // durante la descarga del historial: máximo un repintado cada ~2,5 s
+      const ahora = Date.now();
+      if (ahora - tAviso > 2500){ tAviso = ahora; avisar(); return; }
+      if (!tTimer) tTimer = setTimeout(() => { tTimer = null; tAviso = Date.now(); avisar(); }, 2500);
+    }
+    const contar = (snap) => {
+      try { S.lecturas += (typeof snap.docChanges === 'function') ? snap.docChanges().length : snap.size; }
+      catch (e){ S.lecturas += snap.size || 0; }
+    };
+
+    // ---------- Estado visible ----------
+    function completo(){ return S.nivel === 'admin' && !!(S.meta && S.meta.completo); }
+    function html(){
+      if (!S.activo || S.nivel !== 'admin') return '';
+      const m = S.meta;
+      const desde = m ? m.desde : (S.ventana[0] || '');
+      const hora = (m && m.actualizado) ? new Date(m.actualizado).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : '';
+      let t = '', cls = 'ok', botones = '';
+      if (S.estado === 'cargando'){
+        cls = 'warn';
+        t = `Cargando el historial a este equipo (se hace una sola vez)… ya tienes datos desde ${desde}. Los rangos más antiguos pueden verse incompletos por ahora.`;
+      } else if (S.estado === 'cuota'){
+        cls = 'warn';
+        t = `La cuota diaria de Firebase se agotó: historial parcial desde ${desde}. Se reanuda solo cuando se renueve la cuota.`;
+        botones = '<button type="button" class="pv-link" data-hist="reintentar">Reintentar</button>';
+      } else if (S.estado === 'error'){
+        cls = 'warn';
+        t = `No se pudo terminar de cargar el historial (${S.detalle || 'sin conexión'}): parcial desde ${desde}.`;
+        botones = '<button type="button" class="pv-link" data-hist="reintentar">Reintentar</button>';
+      } else {
+        t = `Historial ${m && m.completo ? 'completo' : 'cargado'} desde ${desde}${hora ? ' · guardado en este equipo (' + hora + ')' : ''}${S.persistente ? '' : ' · sin caché local en este navegador'}.`;
+        botones = '<button type="button" class="pv-link" data-hist="resync" title="Borra la copia local y vuelve a leer todo el historial (gasta muchas lecturas)">Re-sincronizar todo</button>';
+      }
+      let aviso = '';
+      try {
+        if (!(m && m.completo) && typeof FBAR !== 'undefined' && FBAR.desde && FBAR.desde < desde)
+          aviso = ` <b>El rango elegido empieza antes de lo ya cargado (${desde}): los totales pueden estar incompletos.</b>`;
+      } catch (e){}
+      return `<span class="hist-${cls}" title="Lecturas a Firebase en esta sesión: ${S.lecturas}">${t}${aviso}</span> ${botones}`;
+    }
+    function pintar(){
+      const h = html();
+      document.querySelectorAll('.hist-estado').forEach(el => { el.innerHTML = h; });
+    }
+    function falla(err, donde){
+      console.error('Historial (' + donde + '):', err);
+      const quota = err && (err.code === 'resource-exhausted' || /quota|resource-exhausted/i.test(String(err.message || '')));
+      S.estado = quota ? 'cuota' : 'error';
+      S.detalle = quota ? '' : String((err && (err.code || err.message)) || err).slice(0, 80);
+      pintar();
+    }
+
+    // ---------- Lectura puntual de fechas (para historial y refrescos) ----------
+    // Normalmente una consulta cd == X y fecha in [...] (solo igualdades: Firestore la sirve con los
+    // índices automáticos). Si el proyecto respondiera "failed-precondition" (falta un índice), se
+    // pasa a una consulta por fecha: cuesta las mismas lecturas, solo hace más consultas.
+    async function leerFechas(nombre, trozo){
+      if (!S.sinIn){
+        try {
+          const snap = await getDocs(query(refs[nombre], where('cd', '==', S.cd), where('fecha', 'in', trozo)));
+          return snap.docs;
+        } catch (e){
+          if (e && e.code === 'failed-precondition'){ S.sinIn = true; console.warn('Historial: se usa una consulta por fecha (falta índice para "in").'); }
+          else throw e;
+        }
+      }
+      const docs = [];
+      for (const f of trozo){
+        const snap = await getDocs(query(refs[nombre], where('cd', '==', S.cd), where('fecha', '==', f)));
+        docs.push(...snap.docs);
+      }
+      return docs;
+    }
+    async function traer(fechas, cols){
+      const res = {}; cols.forEach(c => { res[c] = new Map(fechas.map(f => [f, []])); });
+      for (let i = 0; i < fechas.length; i += BLOQUE){
+        const trozo = fechas.slice(i, i + BLOQUE);
+        await Promise.all(cols.map(async (nombre) => {
+          const docs = await leerFechas(nombre, trozo);
+          S.lecturas += docs.length;
+          docs.forEach(d => { const x = d.data(); const arr = res[nombre].get(x.fecha); if (arr) arr.push([d.id, x]); });
+        }));
+      }
+      return res;
+    }
+    function aplicar(fechas, res){ fechas.forEach(f => COLS.forEach(c => fijar(c, f, (res[c] && res[c].get(f)) || []))); }
+    async function persistirDias(fechas){
+      const pares = [], borrar = [];
+      fechas.forEach(f => {
+        const d = S.dias.get(f); const o = {}; let hay = false;
+        if (d) COLS.forEach(c => { if (d[c].size){ o[c] = [...d[c].entries()]; hay = true; } });
+        if (hay) pares.push([kDia(f), o]); else borrar.push(kDia(f));
+      });
+      const ok = await kvEscribir(pares, borrar);
+      if (!ok && S.persistente && !(await idb())) S.persistente = false;
+    }
+    async function persistirMeta(){
+      if (!S.meta) return;
+      S.meta.actualizado = new Date().toISOString();
+      await kvEscribir([[kMeta(), S.meta]]);
+    }
+
+    // ---------- Sincronización del historial (admin) ----------
+    async function sincronizar(gen){
+      S.estado = 'cargando'; pintar();
+      try {
+        const ini = S.ventana[0];
+        const diasCache = await kvLeer(`d|${S.cd}|`);
+        const metaCache = await kvLeer(kMeta());
+        if (gen !== S.gen) return;
+        S.persistente = diasCache !== null;
+        let meta = (metaCache && metaCache[0] && metaCache[0][1] && metaCache[0][1].v === VER) ? metaCache[0][1] : null;
+        if (meta && (!meta.desde || !meta.hasta || sumarDiasISO(meta.hasta, 1) < meta.desde || diasEntre(meta.hasta, ini).length > 400)) meta = null;
+        if (!meta){
+          if (diasCache && diasCache.length) await kvBorrarPrefijo(`d|${S.cd}|`);
+          meta = { v: VER, desde: ini, hasta: sumarDiasISO(ini, -1), completo: false };
+        } else {
+          if (meta.hasta >= ini) meta.hasta = sumarDiasISO(ini, -1);
+          (diasCache || []).forEach(([k, v]) => {
+            const f = k.slice(k.lastIndexOf('|') + 1);
+            if (f < ini && f >= meta.desde && f <= meta.hasta) COLS.forEach(c => fijar(c, f, v[c] || []));
+          });
+        }
+        S.meta = meta;
+        reconstruir(); avisar(); pintar();
+
+        // 1) Hueco hacia adelante: días que ya salieron de la ventana en vivo y aún no están guardados.
+        const faltan = meta.hasta < sumarDiasISO(ini, -1) ? diasEntre(sumarDiasISO(meta.hasta, 1), sumarDiasISO(ini, -1)) : [];
+        for (let i = 0; i < faltan.length; i += BLOQUE){
+          const trozo = faltan.slice(i, i + BLOQUE);
+          const res = await traer(trozo, COLS);
+          if (gen !== S.gen) return;
+          aplicar(trozo, res); await persistirDias(trozo);
+          meta.hasta = trozo[trozo.length - 1]; await persistirMeta();
+          reconstruir(); avisarSuave(); pintar();
+        }
+
+        // 2) Hacia atrás, de lo más reciente a lo más antiguo, hasta agotar el historial.
+        let vacios = 0;
+        while (!meta.completo){
+          if (gen !== S.gen) return;
+          const hastaB = sumarDiasISO(meta.desde, -1);
+          const desdeB = sumarDiasISO(meta.desde, -BLOQUE);
+          if (diasEntre(desdeB, ini).length > MAX_DIAS_ATRAS){ meta.completo = true; break; }
+          const trozo = diasEntre(desdeB, hastaB);
+          const res = await traer(trozo, COLS);
+          if (gen !== S.gen) return;
+          aplicar(trozo, res); await persistirDias(trozo);
+          let n = 0; COLS.forEach(c => res[c].forEach(a => { n += a.length; }));
+          meta.desde = desdeB;
+          vacios = n === 0 ? vacios + BLOQUE : 0;
+          if (vacios >= VACIOS_PARA_TERMINAR) meta.completo = true;
+          await persistirMeta();
+          reconstruir(); avisarSuave(); pintar();
+          await new Promise(r => setTimeout(r, 120));
+        }
+        if (gen !== S.gen) return;
+        await persistirMeta();
+        S.estado = 'listo';
+        reconstruir(); avisar(); pintar();
+      } catch (e){
+        if (gen === S.gen) falla(e, 'sincronizar');
+      }
+    }
+
+    // Tras escribir en días ya cerrados (carga de Torre, incapacidades, asistencia manual)
+    // se vuelve a leer SOLO esa fecha y se actualiza la copia local.
+    async function refrescar(fechas, cols){
+      if (!S.activo || S.nivel !== 'admin' || !S.meta) return;
+      const gen = S.gen;
+      const lista = [...new Set(fechas)].filter(f => f < S.ventana[0] && f >= S.meta.desde && f <= S.meta.hasta);
+      if (!lista.length) return;
+      const cs = cols && cols.length ? cols : COLS;
+      try {
+        const res = await traer(lista, cs);
+        if (gen !== S.gen) return;
+        lista.forEach(f => cs.forEach(c => fijar(c, f, res[c].get(f) || [])));
+        await persistirDias(lista);
+        reconstruir(); avisar(); pintar();
+      } catch (e){ console.error('No se pudo refrescar el historial local:', e); }
+    }
+
+    // ---------- Oyentes ----------
+    function escuchar(nombre, gen){
+      const subs = [];
+      const aplicarSnap = (fechas, snap) => {
+        const por = new Map(fechas.map(f => [f, []]));
+        snap.docs.forEach(d => { const x = d.data(); if (por.has(x.fecha)) por.get(x.fecha).push([d.id, x]); });
+        por.forEach((docs, f) => fijar(nombre, f, docs));
+        reconstruir(); avisar(); pintar();
+      };
+      const porDia = () => {
+        S.ventana.forEach(f => subs.push(onSnapshot(query(refs[nombre], where('cd', '==', S.cd), where('fecha', '==', f)), (snap) => {
+          if (gen !== S.gen) return; contar(snap); aplicarSnap([f], snap);
+        }, (err) => falla(err, 'oyente ' + nombre))));
+      };
+      const conIn = () => subs.push(onSnapshot(query(refs[nombre], where('cd', '==', S.cd), where('fecha', 'in', S.ventana)), (snap) => {
+        if (gen !== S.gen) return; contar(snap); aplicarSnap(S.ventana, snap);
+      }, (err) => {
+        if (gen !== S.gen) return;
+        if (err && err.code === 'failed-precondition'){ S.sinIn = true; console.warn('Historial: oyentes por fecha (falta índice para "in").'); porDia(); }
+        else falla(err, 'oyente ' + nombre);
+      }));
+      if (S.sinIn) porDia(); else conIn();
+      return () => { subs.splice(0).forEach(fn => { try { fn(); } catch (e){} }); };
+    }
+    function escucharABI(nivel, usuario){
+      // El admin ve todas las auditorías ABI del CD (son pocas); el auditor o el líder con
+      // "también ABI" solo las suyas: equivale a lo que ya mostraba su historial.
+      const filtros = [where('cd', '==', S.cd)];
+      if (nivel !== 'admin') filtros.push(where('auditor', '==', usuario));
+      return onSnapshot(query(colEncuestasABI, ...filtros), (snap) => {
+        ABI_SURVEYS.length = 0;
+        snap.docs.forEach(d => ABI_SURVEYS.push({ id: d.id, ...d.data() }));
+      }, (err) => console.error('Error escuchando encuestas ABI:', err));
+    }
+
+    function nivelDe(u){
+      if (!u) return 'lider';
+      if (u.admin || u.reportOnly || u.cargue) return 'admin';
+      return u.abiAuditor ? 'abi' : 'lider';
+    }
+    function parar(){
+      S.unsubs.forEach(fn => { try { fn(); } catch (e){} });
+      S.unsubs = [];
+    }
+    function iniciar(cd, usuario){
+      const nivel = nivelDe(usuario);
+      const abiUser = (nivel === 'abi' || (usuario && usuario.tambienAbi)) ? usuario.name : '';
+      const clave = [cd, nivel, abiUser].join('|');
+      if (S.activo && S.clave === clave) return;
+      if (S.activo && S.cd === cd && S.nivel === 'admin') return; // el admin ya trae todo lo que necesita cualquiera
+      const mismoCD = S.cd === cd;
+      parar(); S.gen++;
+      const gen = S.gen;
+      S.activo = true; S.clave = clave; S.cd = cd; S.nivel = nivel; S.hoy = hoyBogota();
+      if (!mismoCD || nivel !== 'admin'){ S.dias = new Map(); S.meta = null; }
+      const h = S.hoy;
+      S.ventana = nivel === 'admin'
+        ? diasEntre(sumarDiasISO(h, -LIVE_ATRAS), sumarDiasISO(h, 1))
+        : [h, sumarDiasISO(h, 1)];
+      if (!mismoCD || nivel !== 'admin') reconstruir();
+      S.estado = nivel === 'admin' ? 'cargando' : 'vivo';
+      const vivas = nivel === 'admin' ? COLS : ['asistencias', 'designados'];
+      S.unsubs = vivas.map(n => escuchar(n, gen));
+      if (nivel === 'admin' || abiUser) S.unsubs.push(escucharABI(nivel, abiUser));
+      if (nivel === 'admin') sincronizar(gen);
+      pintar();
+    }
+    function detener(){
+      parar(); S.gen++; S.activo = false; S.estado = 'inactivo'; S.clave = '';
+    }
+    async function reintentar(){
+      if (!S.activo || S.nivel !== 'admin') return;
+      S.gen++; const gen = S.gen;
+      parar();
+      const vivas = COLS;
+      S.unsubs = vivas.map(n => escuchar(n, gen));
+      S.unsubs.push(escucharABI('admin', ''));
+      sincronizar(gen);
+    }
+    async function resincronizar(){
+      if (!S.activo || S.nivel !== 'admin') return;
+      if (!confirm('Esto borra la copia local y vuelve a leer TODO el historial desde Firebase (puede gastar buena parte de la cuota diaria). ¿Continuar?')) return;
+      S.gen++; parar();
+      await kvBorrarPrefijo(`d|${S.cd}|`); await kvBorrarPrefijo(kMeta());
+      S.dias = new Map(); S.meta = null; reconstruir(); avisar();
+      const u = currentUser; S.activo = false;
+      iniciar(S.cd, u);
+    }
+
+    // Cambio de día con la página abierta: se corre la ventana en vivo.
+    setInterval(() => {
+      if (S.activo && S.hoy !== hoyBogota()){
+        const cd = S.cd;
+        const u = currentUser; S.activo = false;
+        iniciar(cd, u || {});
+      }
+    }, 60000);
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-hist]');
+      if (!b) return;
+      if (b.dataset.hist === 'reintentar') reintentar();
+      else if (b.dataset.hist === 'resync') resincronizar();
+    });
+
+    return { iniciar, detener, refrescar, html, pintar, completo, nivelDe, estado: () => S.estado, lecturas: () => S.lecturas, ventana: () => S.ventana.slice(), meta: () => S.meta && { ...S.meta },
+      conteos: () => ({ a: ATTENDANCE_LOG.length, g: DESIGNATION_LOG.length, e: DESCANSO_EFECTIVO_LOG.length, c: DESCANSO_CARGAS.size, i: INCAPACIDADES_LOG.length, min: ATTENDANCE_LOG.reduce((m, r) => (!m || r.fecha < m) ? r.fecha : m, '') }) };
+  })();
+  if (typeof window !== 'undefined') window.__HIST = HIST;
+
+  // ¿Tiene la persona asistencias registradas? Con el historial incompleto no basta mirar la copia local:
+  // se confirma con un conteo en el servidor (cuesta ~1 lectura).
+  async function personaTieneAsistencias(id){
+    if (ATTENDANCE_LOG.some(r => r.personId === id)) return true;
+    if (HIST.completo()) return false;
+    try {
+      const c = await getCountFromServer(query(colAsistencias, where('personId', '==', id)));
+      return c.data().count > 0;
+    } catch (e){ return true; }
+  }
+
   let suscripcionesPesadasCD = null;
-  let unsubAsistencias = null, unsubDesignados = null, unsubEncuestasABI = null, unsubColaboradores = null, unsubDescansoEfectivo = null, unsubAsignacionesRuta = null;
-  let unsubUsuarios = null; // "usuarios" es chica (decenas de docs): no depende del CD, se suscribe una sola vez.
+  let unsubColaboradores = null, unsubAsignacionesRuta = null;
+  let unsubUsuarios = null; // "usuarios" es chica (decenas de docs): solo la usa el panel admin, se suscribe una sola vez.
   function iniciarSuscripcionesPesadas(){
-    if (suscripcionesPesadasCD === selectedCD) return; // ya suscrito a este mismo CD
-    // Si había suscripciones activas para OTRO CD (alguien cerró sesión y volvió
-    // a entrar eligiendo el otro CD, sin recargar la página), se cierran primero
-    // para no seguir pagando lecturas de un CD que ya no se está usando.
-    if (unsubAsistencias) unsubAsistencias();
-    if (unsubDesignados) unsubDesignados();
-    if (unsubEncuestasABI) unsubEncuestasABI();
+    // Asistencias / designados / descanso efectivo / encuestas ABI: ver HIST (ventana en vivo + caché local).
+    HIST.iniciar(selectedCD, currentUser);
+
+    // "usuarios" (login de supervisores/admin/ABI) solo se suscribe en vivo para el panel
+    // "Usuarios del sistema" del admin; el login en sí usa un getDoc puntual.
+    if (HIST.nivelDe(currentUser) === 'admin' && !unsubUsuarios){
+      unsubUsuarios = onSnapshot(colUsuarios, (snap) => {
+        const next = {};
+        snap.docs.forEach(d => { next[d.id] = d.data(); });
+        USERS = next;
+        liveRefreshCallbacks.users.forEach(fn => { try { fn(); } catch(e){} });
+      }, (err) => console.error('Error escuchando usuarios:', err));
+    }
+
+    if (suscripcionesPesadasCD === selectedCD) return; // colaboradores y asignaciones ya suscritos a este CD
+    // Si había suscripciones activas para OTRO CD (alguien cerró sesión y volvió a entrar
+    // eligiendo el otro CD, sin recargar la página), se cierran primero.
     if (unsubColaboradores) unsubColaboradores();
-    if (unsubDescansoEfectivo) unsubDescansoEfectivo();
     if (unsubAsignacionesRuta) unsubAsignacionesRuta();
     suscripcionesPesadasCD = selectedCD;
-
-    const qAsistencias = query(colAsistencias, where('cd', '==', selectedCD));
-    unsubAsistencias = onSnapshot(qAsistencias, (snap) => {
-      ATTENDANCE_LOG.length = 0;
-      snap.docs.forEach(d => ATTENDANCE_LOG.push(d.data()));
-      liveRefreshCallbacks.asistencias.forEach(fn => { try { fn(); } catch(e){} });
-    }, (err) => console.error('Error escuchando asistencias:', err));
-
-    const qDesignados = query(colDesignados, where('cd', '==', selectedCD));
-    unsubDesignados = onSnapshot(qDesignados, (snap) => {
-      DESIGNATION_LOG.length = 0;
-      snap.docs.forEach(d => DESIGNATION_LOG.push(d.data()));
-      liveRefreshCallbacks.asistencias.forEach(fn => { try { fn(); } catch(e){} });
-    }, (err) => console.error('Error escuchando designados:', err));
-
-    const qEncuestasABI = query(colEncuestasABI, where('cd', '==', selectedCD));
-    unsubEncuestasABI = onSnapshot(qEncuestasABI, (snap) => {
-      ABI_SURVEYS.length = 0;
-      snap.docs.forEach(d => ABI_SURVEYS.push({ id: d.id, ...d.data() }));
-    }, (err) => console.error('Error escuchando encuestas ABI:', err));
-
-    const qDescansoEfectivo = query(colDescansoEfectivo, where('cd', '==', selectedCD));
-    unsubDescansoEfectivo = onSnapshot(qDescansoEfectivo, (snap) => {
-      DESCANSO_EFECTIVO_LOG.length = 0; INCAPACIDADES_LOG.length = 0; DESCANSO_CARGAS.clear();
-      snap.docs.forEach(d => {
-        const x = d.data();
-        if (x.tipo === 'carga') DESCANSO_CARGAS.set(x.fecha, x);
-        else if (x.tipo === 'incapacidad') INCAPACIDADES_LOG.push(x);
-        else DESCANSO_EFECTIVO_LOG.push(x);
-      });
-      liveRefreshCallbacks.asistencias.forEach(fn => { try { fn(); } catch(e){} });
-    }, (err) => console.error('Error escuchando descanso efectivo:', err));
 
     // Asignación real por ruta (Zona Población / Zona Metro), en vivo — colección
     // chica que solo cambia cuando el admin sube una nueva versión (no a diario),
@@ -2299,19 +2919,6 @@
       PEOPLE = snap.docs.map(d => normalizarColaborador(d.id, d.data()));
       liveRefreshCallbacks.people.forEach(fn => { try { fn(); } catch(e){} });
     }, (err) => console.error('Error escuchando colaboradores:', err));
-
-    // "usuarios" (login de supervisores/admin/ABI) solo se suscribe en vivo una
-    // vez, la primera vez que alguien entra en esta pestaña — el login en sí ya
-    // no depende de esto (ver loginForm submit), pero el panel "Usuarios del
-    // sistema" sí necesita la lista completa y actualizada en vivo.
-    if (!unsubUsuarios){
-      unsubUsuarios = onSnapshot(colUsuarios, (snap) => {
-        const next = {};
-        snap.docs.forEach(d => { next[d.id] = d.data(); });
-        USERS = next;
-        liveRefreshCallbacks.users.forEach(fn => { try { fn(); } catch(e){} });
-      }, (err) => console.error('Error escuchando usuarios:', err));
-    }
   }
 
   const ALL_RUTINAS = ['Matinal Poblaciones', 'Matinal Metro', 'Entrenamiento UC', 'Cambio de turno', 'Entrenamiento OL', 'Diaria Logística'];
@@ -2886,6 +3493,7 @@
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
+    HIST.detener();
     screenAdmin.hidden = true;
     screenSelect.hidden = false;
     document.getElementById('loginForm').reset();
@@ -2911,12 +3519,14 @@
       abiUserBeforeMarking = null;
       screenAbi.hidden = false;
     } else {
+      HIST.detener();
       screenSelect.hidden = false;
       document.getElementById('loginForm').reset();
     }
   });
 
   document.getElementById('logoutBtnAbi').addEventListener('click', () => {
+    HIST.detener();
     screenAbi.hidden = true;
     screenSelect.hidden = false;
     document.getElementById('loginForm').reset();
@@ -2995,7 +3605,7 @@
     const panel = document.getElementById(tabId);
     if (panel) panel.hidden = false;
     if (enGrupo) renderSubnavAdh();
-    if (tabId === 'tabColaboradores') renderColabTable();
+    if (tabId === 'tabColaboradores') renderPersonas();
     if (tabId === 'tabCarnesQr') renderCarnesQr();
     if (tabId === 'tabUsuarios') renderUsersTable();
     if (tabId === 'tabTurnos') renderTurnos();
@@ -3005,6 +3615,7 @@
     if (tabId === 'tabCalendarioUso') renderCalendarioUso();
     if (tabId === 'tabAsignacionNominas'){ setupAsignacionRutaUI(); renderAsignacionVersiones(); }
     if (tabId === 'tabEncuestas') renderEncuestasAdmin();
+    if (tabId === 'tabIndicadores') renderIndicadores();
     if (tabId === 'tabCargues') renderCargues();
   }
 
@@ -3045,7 +3656,7 @@
       const lo = document.getElementById(id);
       if (lo) lo.before(crear('btn-icon theme-toggle'));
     });
-    ['screenSelect', 'screenLogin', 'screenConsulta'].forEach(id => {
+    ['screenSelect', 'screenLogin', 'screenConsulta', 'screenIndicador'].forEach(id => {
       const sc = document.getElementById(id);
       if (sc) sc.appendChild(crear('btn-icon theme-toggle theme-toggle-float'));
     });
@@ -3183,65 +3794,1385 @@
   });
 
   // ================= TAB Colaboradores: editor CRUD =================
+  // ================= Personas: mover, quitar y poner =================
+  // Un solo lugar para cambiar a una persona de zona, turno, grupo o CD, darla de
+  // baja o reactivarla. Cada cambio es un "movimiento" con fecha efectiva, motivo
+  // y autor, guardado en la lista `movimientos` del propio colaborador, y el último
+  // lote se puede deshacer. La zona (Poblaciones/Metro) vive en NOMINAS (versiones
+  // de asignacionesRuta) y se cambia con aplicarCambiosAsignacion; el resto de
+  // campos viven en el documento del colaborador.
+  const PV = { vista: 'base', grupo: 'UC', sel: new Set(), q: '', listo: false, drag: null };
+  const MOTIVOS_BAJA = ['Renuncia', 'Despido', 'Fin de contrato', 'Traslado', 'Otro'];
+  const ROL_ABREV = { 'Conductor': 'Conductor', 'Responsable de Reparto': 'RR', 'Auxiliar': 'Auxiliar' };
+  const escP = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const personaPorId = (id) => PEOPLE.find(p => p.id === id);
+  const fmtFechaHora = (iso) => { try { return new Date(iso).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso || ''; } };
+  const nombreZonaTurno = (tipo, v) => v ? (tipo === 'turno' ? 'Turno ' + v : v) : (tipo === 'turno' ? 'Sin turno' : 'Sin zona');
+
+  // Convierte pedidos {id, tipo, a, desde?, motivo?} en movimientos concretos
+  // (comparando contra el estado actual) y en operaciones sobre NOMINAS.
+  function planMovimientos(pedidos, desdeBase, motivoBase){
+    const movs = [], ops = [];
+    const mapas = new Map();
+    const zonaEn = (desde) => { if (!mapas.has(desde)) mapas.set(desde, mapaZonaAsignadaEnFecha(selectedCD, desde)); return mapas.get(desde); };
+    pedidos.forEach(r => {
+      const p = personaPorId(r.id);
+      if (!p) return;
+      const desde = r.desde || desdeBase;
+      const motivo = r.motivo != null ? r.motivo : (motivoBase || '');
+      const zona = zonaEn(desde).get(p.id) || '';
+      const v = asignacionVigenteEnFecha(selectedCD, desde);
+      const ent = v ? (v.personas || []).find(x => String(x.personId) === p.id) : null;
+      const rol = (ent && ent.rol) || rolSugeridoPorCargo(p.cargo);
+      const salirDeZona = () => { if (zona) ops.push({ op: 'remove', desde, id: p.id }); };
+      const entrarAZona = (z) => ops.push({ op: 'add', desde, persona: { personId: p.id, nombre: p.nombre, zona: z, rol } });
+      if (r.tipo === 'zona'){
+        const a = r.a || '';
+        if (a === zona) return;
+        movs.push({ id: p.id, tipo: 'zona', de: zona, a, desde, motivo });
+        salirDeZona(); if (a) entrarAZona(a);
+      } else if (r.tipo === 'turno'){
+        const a = r.a || '';
+        if (a === (p.turno || '')) return;
+        movs.push({ id: p.id, tipo: 'turno', de: p.turno || '', a, desde, motivo });
+      } else if (r.tipo === 'grupo'){
+        if (!r.a || r.a === p.grupo) return;
+        movs.push({ id: p.id, tipo: 'grupo', de: p.grupo || '', a: r.a, desde, motivo });
+        if (zona && r.a !== 'UC'){ movs.push({ id: p.id, tipo: 'zona', de: zona, a: '', desde, motivo }); salirDeZona(); }
+      } else if (r.tipo === 'cd'){
+        if (!r.a || r.a === p.cd) return;
+        movs.push({ id: p.id, tipo: 'cd', de: p.cd, a: r.a, desde, motivo });
+        if (zona){ movs.push({ id: p.id, tipo: 'zona', de: zona, a: '', desde, motivo }); salirDeZona(); }
+      } else if (r.tipo === 'baja'){
+        if (p.activo === false) return;
+        movs.push({ id: p.id, tipo: 'baja', de: 'activo', a: 'baja', desde, motivo, zonaPrev: zona });
+        salirDeZona();
+      } else if (r.tipo === 'alta'){
+        if (p.activo !== false) return;
+        movs.push({ id: p.id, tipo: 'alta', de: 'baja', a: 'activo', desde, motivo, fechaBajaPrev: p.fechaBaja || '', motivoBajaPrev: p.motivoBaja || '' });
+        const z = r.zonaVolver || '';
+        if (z){ movs.push({ id: p.id, tipo: 'zona', de: '', a: z, desde, motivo }); entrarAZona(z); }
+      }
+    });
+    return { movs, ops };
+  }
+
+  // Cuántas personas quedan en cada zona antes y después de las operaciones.
+  function impactoZonas(ops, desde){
+    const v = asignacionVigenteEnFecha(selectedCD, desde);
+    const mapa = new Map();
+    ((v && v.personas) || []).forEach(x => { const id = String(x.personId); if (!mapa.has(id)) mapa.set(id, x.zona); });
+    const contar = (m) => {
+      const c = { Poblaciones: 0, Metro: 0 };
+      m.forEach((z, id) => { const q = personaPorId(id); if (q && !activoEnFecha(q, desde)) return; if (c[z] != null) c[z]++; });
+      return c;
+    };
+    const antes = contar(mapa);
+    ops.forEach(o => { if (o.op === 'remove') mapa.delete(String(o.id)); else mapa.set(String(o.persona.personId), o.persona.zona); });
+    return { antes, despues: contar(mapa) };
+  }
+
+  // Aplica los movimientos: 1) colaboradores (campos + historial) en lotes de
+  // hasta 400, 2) actualiza la copia local, 3) NOMINAS. Devuelve { n, lote }.
+  async function aplicarMovimientos(pedidos, desde, motivo, opciones){
+    const { movs, ops } = planMovimientos(pedidos, desde, motivo);
+    if (!movs.length) return { n: 0 };
+    const lote = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const quien = (currentUser && currentUser.name) || '';
+    const en = new Date().toISOString();
+    const deshace = opciones && opciones.deshace;
+    const porPersona = new Map();
+    movs.forEach(m => { if (!porPersona.has(m.id)) porPersona.set(m.id, []); porPersona.get(m.id).push(m); });
+    const entradas = [...porPersona.entries()];
+    const locales = [];
+    for (let i = 0; i < entradas.length; i += 400){
+      const batch = writeBatch(db);
+      entradas.slice(i, i + 400).forEach(([id, ms]) => {
+        const plano = {};
+        ms.forEach(m => {
+          if (m.tipo === 'turno') plano.turno = m.a;
+          else if (m.tipo === 'grupo'){ plano.grupo = m.a; plano.rutinas = RUTINAS_POR_GRUPO[m.a] || []; }
+          else if (m.tipo === 'cd') plano.cd = m.a;
+          else if (m.tipo === 'baja'){ plano.activo = false; plano.fechaBaja = m.desde; plano.motivoBaja = m.motivo || ''; plano.bajaPor = quien; }
+          else if (m.tipo === 'alta'){ plano.activo = true; plano.fechaBaja = ''; plano.motivoBaja = ''; plano.altaEn = m.desde; plano.altaPor = quien; }
+        });
+        const registros = ms.map(m => {
+          const { id: _omitido, ...resto } = m;
+          const r = { ...resto, por: quien, en, lote };
+          if (deshace) r.deshace = deshace;
+          Object.keys(r).forEach(k => { if (r[k] === undefined) delete r[k]; });
+          return r;
+        });
+        batch.update(doc(colColaboradores, id), { ...plano, movimientos: arrayUnion(...registros) });
+        locales.push([id, plano, registros]);
+      });
+      await batch.commit();
+    }
+    locales.forEach(([id, plano, registros]) => {
+      const p = personaPorId(id);
+      if (!p) return;
+      Object.assign(p, plano);
+      p.movimientos = (p.movimientos || []).concat(registros);
+    });
+    if (ops.length) await aplicarCambiosAsignacion(ops);
+    return { n: movs.length, lote };
+  }
+
+  // ---------- Historial y deshacer ----------
+  function movimientosDeCD(){
+    const out = [];
+    PEOPLE.forEach(p => (p.movimientos || []).forEach(m => out.push({ ...m, _id: p.id })));
+    return out;
+  }
+  function loteDeshacible(){
+    const todos = movimientosDeCD();
+    const deshechos = new Set(todos.filter(m => m.deshace).map(m => m.deshace));
+    const lotes = new Map();
+    todos.forEach(m => {
+      if (!m.lote || m.deshace || deshechos.has(m.lote)) return;
+      const l = lotes.get(m.lote) || { lote: m.lote, en: m.en || '', por: m.por || '', movs: [] };
+      l.movs.push(m); if ((m.en || '') > l.en) l.en = m.en;
+      lotes.set(m.lote, l);
+    });
+    let mejor = null;
+    lotes.forEach(l => { if (!mejor || l.en > mejor.en) mejor = l; });
+    return mejor;
+  }
+  function descripcionLote(l){
+    const personas = new Set(l.movs.map(m => m._id)).size;
+    return `${l.movs.length} cambio${l.movs.length === 1 ? '' : 's'} en ${personas} persona${personas === 1 ? '' : 's'} (${fmtFechaHora(l.en)}${l.por ? ', ' + escP(l.por) : ''})`;
+  }
+  async function deshacerUltimoLotePV(){
+    const l = loteDeshacible();
+    if (!l){ alert('No hay movimientos para deshacer.'); return; }
+    if (l.movs.some(m => m.tipo === 'cd')){ alert('Ese lote incluye un traspaso de CD. Se deshace desde el otro CD, entrando con Mover → CD.'); return; }
+    if (!confirm(`¿Deshacer el último lote?\n${descripcionLote(l).replace(/&[a-z]+;/g, '')}`)) return;
+    const pedidos = [];
+    l.movs.slice().reverse().forEach(m => {
+      if (m.tipo === 'zona' || m.tipo === 'turno' || m.tipo === 'grupo') pedidos.push({ id: m._id, tipo: m.tipo, a: m.de || '', desde: m.desde });
+      else if (m.tipo === 'baja') pedidos.push({ id: m._id, tipo: 'alta', desde: m.desde, zonaVolver: m.zonaPrev || '' });
+      else if (m.tipo === 'alta') pedidos.push({ id: m._id, tipo: 'baja', desde: m.fechaBajaPrev || m.desde, motivo: m.motivoBajaPrev || 'Deshecho' });
+    });
+    try {
+      const r = await aplicarMovimientos(pedidos, hoyBogota(), 'Deshacer último lote', { deshace: l.lote });
+      mostrarMsgPV(r.n ? `Listo: se deshizo el lote (${r.n} cambio${r.n === 1 ? '' : 's'}).` : 'No había nada que revertir: las personas ya estaban como antes.', false);
+    } catch (e){
+      console.error('No se pudo deshacer el lote:', e);
+      mostrarMsgPV('No se pudo deshacer completamente. Revisa el historial y vuelve a intentar.', false, true);
+    }
+    renderPersonas();
+  }
+
+  function mostrarMsgPV(texto, conDeshacer, esError){
+    const el = document.getElementById('pvMsg');
+    if (!el) return;
+    el.className = 'pv-msg' + (esError ? ' err' : '');
+    el.innerHTML = `<span>${texto}</span>${conDeshacer ? '<button class="pv-link" id="pvMsgUndo">Deshacer</button>' : ''}<button class="pv-link" id="pvMsgX" style="margin-left:auto;">Cerrar</button>`;
+    el.hidden = false;
+    const u = document.getElementById('pvMsgUndo'); if (u) u.onclick = deshacerUltimoLotePV;
+    document.getElementById('pvMsgX').onclick = () => { el.hidden = true; };
+  }
+
+  // ---------- Modales ----------
+  function abrirModalPV(html){
+    const modal = document.getElementById('modalOverlay');
+    const box = document.getElementById('modalBox');
+    box.innerHTML = html;
+    modal.hidden = false;
+    return { box, cerrar: () => { modal.hidden = true; } };
+  }
+  function listaNombresPV(movs, max){
+    const ids = [...new Set(movs.map(m => m.id))];
+    const nombres = ids.slice(0, max).map(id => escP((personaPorId(id) || {}).nombre || id));
+    return nombres.join(', ') + (ids.length > max ? ` y ${ids.length - max} más` : '');
+  }
+  function textoImpactoPV(ops, desde){
+    if (!ops.length) return '';
+    const i = impactoZonas(ops, desde);
+    const partes = ['Poblaciones', 'Metro'].filter(z => i.antes[z] !== i.despues[z]).map(z => `${z}: ${i.antes[z]} → ${i.despues[z]}`);
+    return partes.length ? `<div class="pm-delta">Asignados a matinal desde ${desde} · ${partes.join(' · ')}</div>` : '';
+  }
+  function destinosPV(tipo){
+    if (tipo === 'zona') return [['Poblaciones', 'Poblaciones'], ['Metro', 'Metro'], ['', 'Sin zona (quitar de la asignación)']];
+    if (tipo === 'turno') return [['A', 'Turno A'], ['B', 'Turno B'], ['C', 'Turno C'], ['', 'Sin turno']];
+    if (tipo === 'grupo') return ALL_GRUPOS.map(g => [g, g]);
+    return ALL_CDS.filter(c => c !== selectedCD).map(c => [c, c]);
+  }
+
+  function abrirMoverPV(idsEntrada, preset){
+    const ids = idsEntrada.filter(id => { const p = personaPorId(id); return p && p.activo !== false; });
+    if (!ids.length){ mostrarMsgPV('Elige al menos una persona activa para moverla.', false, true); return; }
+    const hoy = hoyBogota();
+    const todosOL = ids.every(id => personaPorId(id).grupo === 'OL');
+    const tipo0 = (preset && preset.tipo) || (todosOL ? 'turno' : 'zona');
+    const { box, cerrar } = abrirModalPV(`
+      <h3 class="modal-title">Mover ${ids.length} persona${ids.length === 1 ? '' : 's'}</h3>
+      <div class="modal-field"><label>Qué quieres cambiar</label>
+        <select id="pmTipo">
+          <option value="zona">Zona de matinal (Poblaciones / Metro)</option>
+          <option value="turno">Turno (Almacén OL)</option>
+          <option value="grupo">Grupo (UC / OL / ABI)</option>
+          <option value="cd">CD</option>
+        </select></div>
+      <div class="modal-field"><label>Destino</label><select id="pmDestino"></select></div>
+      <div class="modal-row2">
+        <div class="modal-field"><label>Desde</label><input type="date" id="pmDesde" value="${hoy}"></div>
+        <div class="modal-field"><label>Motivo (opcional)</label><input type="text" id="pmMotivo" placeholder="Ej. cambio de ruta" maxlength="80"></div>
+      </div>
+      <div class="pm-prev" id="pmPrev"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="pmCancel">Cancelar</button>
+        <button class="btn-primary" id="pmAplicar" style="box-shadow:none;">Aplicar</button>
+      </div>`);
+    const $ = (s) => box.querySelector(s);
+    $('#pmTipo').value = tipo0;
+    function llenarDestinos(conPreset){
+      const t = $('#pmTipo').value;
+      $('#pmDestino').innerHTML = destinosPV(t).map(([v, l]) => `<option value="${escP(v)}">${escP(l)}</option>`).join('');
+      if (conPreset && preset && preset.tipo === t && preset.a != null) $('#pmDestino').value = preset.a;
+    }
+    let pedidos = [];
+    function previsualizar(){
+      const tipo = $('#pmTipo').value, a = $('#pmDestino').value, desde = $('#pmDesde').value, motivo = $('#pmMotivo').value.trim();
+      const prev = $('#pmPrev'), btn = $('#pmAplicar');
+      if (!desde){ prev.innerHTML = 'Elige la fecha desde la que aplica.'; btn.disabled = true; return; }
+      pedidos = ids.map(id => ({ id, tipo, a }));
+      const { movs, ops } = planMovimientos(pedidos, desde, motivo);
+      if (!movs.length){ prev.innerHTML = 'Sin cambios: las personas elegidas ya están en ese destino.'; btn.disabled = true; return; }
+      btn.disabled = false;
+      const principales = movs.filter(m => m.tipo === tipo);
+      const lineas = principales.slice(0, 6).map(m => `<li>${escP((personaPorId(m.id) || {}).nombre || m.id)}: ${escP(nombreZonaTurno(tipo, m.de) || m.de)} → <b>${escP(nombreZonaTurno(tipo, m.a) || m.a)}</b></li>`).join('');
+      const mas = principales.length > 6 ? `<li>y ${principales.length - 6} más</li>` : '';
+      let avisos = '';
+      if (tipo === 'grupo') avisos += '<div class="pm-warn">Cambiar de grupo cambia las rutinas a las que pertenece la persona en las vistas por persona, también hacia atrás. Si estaba asignada a una zona, se le quita.</div>';
+      if (tipo === 'cd') avisos += `<div class="pm-warn">Dejará de aparecer en este CD y aparecerá en ${escP(a)}; sus marcas anteriores quedan en este CD. Si tenía zona, se le quita. Este lote no se deshace desde aquí.</div>`;
+      if (tipo === 'zona' && !asignacionVigenteEnFecha(selectedCD, desde) && a) avisos += '<div class="pm-warn">Todavía no hay una asignación NOMINAS vigente en esa fecha: carga primero NOMINAS en Reparto.</div>';
+      prev.innerHTML = `<b>${principales.length} cambio${principales.length === 1 ? '' : 's'}</b> desde ${escP(desde)}<ul>${lineas}${mas}</ul>${textoImpactoPV(ops, desde)}${avisos}`;
+    }
+    llenarDestinos(true);
+    $('#pmTipo').onchange = () => { llenarDestinos(false); previsualizar(); };
+    $('#pmDestino').onchange = previsualizar; $('#pmDesde').onchange = previsualizar; $('#pmMotivo').oninput = previsualizar;
+    $('#pmCancel').onclick = cerrar;
+    $('#pmAplicar').onclick = async () => {
+      const btn = $('#pmAplicar'); btn.disabled = true; btn.textContent = 'Guardando…';
+      try {
+        const r = await aplicarMovimientos(pedidos, $('#pmDesde').value, $('#pmMotivo').value.trim());
+        cerrar(); PV.sel.clear();
+        mostrarMsgPV(`Listo: ${r.n} cambio${r.n === 1 ? '' : 's'} guardado${r.n === 1 ? '' : 's'}.`, r.n > 0);
+      } catch (e){
+        console.error('No se pudo mover:', e);
+        cerrar(); mostrarMsgPV('No se pudo guardar el movimiento completo. Revisa el historial antes de repetirlo.', false, true);
+      }
+      renderPersonas();
+    };
+    previsualizar();
+  }
+
+  function abrirBajaAltaPV(idsEntrada, modo, preset){
+    const esBaja = modo === 'baja';
+    const ids = idsEntrada.filter(id => { const p = personaPorId(id); return p && (esBaja ? p.activo !== false : p.activo === false); });
+    if (!ids.length){ mostrarMsgPV(esBaja ? 'Elige al menos una persona activa.' : 'Elige al menos una persona inactiva.', false, true); return; }
+    const hoy = hoyBogota();
+    const hayUC = ids.some(id => personaPorId(id).grupo === 'UC');
+    const { box, cerrar } = abrirModalPV(`
+      <h3 class="modal-title">${esBaja ? 'Dar de baja a' : 'Reactivar a'} ${ids.length} persona${ids.length === 1 ? '' : 's'}</h3>
+      ${esBaja ? `<div class="modal-field"><label>Motivo</label><select id="pmMot">${MOTIVOS_BAJA.map(m => `<option>${m}</option>`).join('')}</select></div>
+      <div class="modal-field" id="pmOtroWrap" hidden><label>Cuál</label><input type="text" id="pmOtro" maxlength="80"></div>` : (hayUC ? `<div class="modal-field"><label>Zona al volver (opcional)</label><select id="pmZona"><option value="">Sin zona por ahora</option><option>Poblaciones</option><option>Metro</option></select></div>` : '')}
+      <div class="modal-field"><label>${esBaja ? 'Deja de contar desde' : 'Vuelve a contar desde'}</label><input type="date" id="pmDesde" value="${hoy}"></div>
+      <div class="pm-prev" id="pmPrev"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="pmCancel">Cancelar</button>
+        <button class="btn-primary" id="pmAplicar" style="box-shadow:none;">${esBaja ? 'Dar de baja' : 'Reactivar'}</button>
+      </div>`);
+    const $ = (s) => box.querySelector(s);
+    let pedidos = [];
+    const motivoActual = () => { if (!esBaja) return ''; const m = $('#pmMot').value; return m === 'Otro' ? ($('#pmOtro').value.trim() || 'Otro') : m; };
+    function previsualizar(){
+      const desde = $('#pmDesde').value, prev = $('#pmPrev'), btn = $('#pmAplicar');
+      if (esBaja){ $('#pmOtroWrap').hidden = $('#pmMot').value !== 'Otro'; }
+      if (!desde){ prev.innerHTML = 'Elige la fecha.'; btn.disabled = true; return; }
+      const zonaVolver = !esBaja && $('#pmZona') ? $('#pmZona').value : '';
+      pedidos = ids.map(id => ({ id, tipo: modo, zonaVolver: personaPorId(id).grupo === 'UC' ? zonaVolver : '' }));
+      const { movs, ops } = planMovimientos(pedidos, desde, motivoActual());
+      btn.disabled = !movs.length;
+      const principales = movs.filter(m => m.tipo === modo);
+      prev.innerHTML = principales.length
+        ? `<b>${principales.length} persona${principales.length === 1 ? '' : 's'}</b>: ${listaNombresPV(principales, 6)}.<br>${esBaja ? 'Dejan de contar en metas y totales desde esa fecha; su historial se conserva y su QR deja de funcionar.' : 'Vuelven a contar en metas y totales desde esa fecha.'}${textoImpactoPV(ops, desde)}`
+        : 'Sin cambios.';
+    }
+    ['#pmMot', '#pmZona', '#pmDesde'].forEach(s => { const el = $(s); if (el) el.onchange = previsualizar; });
+    const otro = $('#pmOtro'); if (otro) otro.oninput = previsualizar;
+    $('#pmCancel').onclick = cerrar;
+    $('#pmAplicar').onclick = async () => {
+      const btn = $('#pmAplicar'); btn.disabled = true; btn.textContent = 'Guardando…';
+      try {
+        const r = await aplicarMovimientos(pedidos, $('#pmDesde').value, motivoActual());
+        cerrar(); PV.sel.clear();
+        mostrarMsgPV(`Listo: ${r.n ? ids.length : 0} persona${ids.length === 1 ? '' : 's'} ${esBaja ? 'dada' + (ids.length === 1 ? '' : 's') + ' de baja' : 'reactivada' + (ids.length === 1 ? '' : 's')}.`, r.n > 0);
+      } catch (e){
+        console.error('No se pudo guardar:', e);
+        cerrar(); mostrarMsgPV('No se pudo guardar completo. Revisa el historial antes de repetirlo.', false, true);
+      }
+      renderPersonas();
+    };
+    if (preset && preset.zona && $('#pmZona')) $('#pmZona').value = preset.zona;
+    previsualizar();
+  }
+
+  // ---------- Barra de acciones sobre la selección ----------
+  function renderPvBar(){
+    const bar = document.getElementById('pvBar');
+    PV.sel = new Set([...PV.sel].filter(id => personaPorId(id)));
+    if (!PV.sel.size || PV.vista === 'historial'){ bar.hidden = true; bar.innerHTML = ''; return; }
+    const ps = [...PV.sel].map(personaPorId);
+    const hayAct = ps.some(p => p.activo !== false), hayIna = ps.some(p => p.activo === false);
+    bar.hidden = false;
+    bar.innerHTML = `<b>${ps.length} seleccionada${ps.length === 1 ? '' : 's'}</b>
+      ${hayAct ? '<button class="btn-secondary" data-pv="mover">Mover a…</button><button class="btn-secondary" data-pv="baja">Dar de baja</button>' : ''}
+      ${hayIna ? '<button class="btn-secondary" data-pv="alta">Reactivar</button>' : ''}
+      <button class="pv-link" data-pv="limpiar">Quitar selección</button>`;
+    bar.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
+      const ids = [...PV.sel];
+      if (b.dataset.pv === 'mover') abrirMoverPV(ids);
+      else if (b.dataset.pv === 'baja') abrirBajaAltaPV(ids, 'baja');
+      else if (b.dataset.pv === 'alta') abrirBajaAltaPV(ids, 'alta');
+      else { PV.sel.clear(); renderPersonas(); }
+    });
+  }
+
+  // ---------- Vistas ----------
+  function montarPersonasUI(){
+    if (PV.listo) return;
+    PV.listo = true;
+    document.querySelectorAll('#pvSeg [data-pv-vista]').forEach(b => b.addEventListener('click', () => {
+      PV.vista = b.dataset.pvVista; renderPersonas();
+    }));
+    document.querySelectorAll('#pvGrupoSeg [data-pv-grupo]').forEach(b => b.addEventListener('click', () => {
+      PV.grupo = b.dataset.pvGrupo; renderPersonas();
+    }));
+    document.getElementById('pvQ').addEventListener('input', (e) => { PV.q = e.target.value; renderPersonasTablero(); });
+    document.getElementById('pvHistQ').addEventListener('input', renderPersonasHistorial);
+    document.getElementById('pvUndoBtn').addEventListener('click', deshacerUltimoLotePV);
+  }
+
+  function renderPersonas(){
+    montarPersonasUI();
+    const vistas = ['base', 'tablero', 'historial'];
+    vistas.forEach(v => { document.getElementById('pv' + v[0].toUpperCase() + v.slice(1)).hidden = v !== PV.vista; });
+    const seg = document.getElementById('pvSeg');
+    seg.style.setProperty('--i', vistas.indexOf(PV.vista));
+    seg.querySelectorAll('[data-pv-vista]').forEach(b => b.classList.toggle('on', b.dataset.pvVista === PV.vista));
+    const gseg = document.getElementById('pvGrupoSeg');
+    gseg.style.setProperty('--i', ['UC', 'OL', 'ABI'].indexOf(PV.grupo));
+    gseg.querySelectorAll('[data-pv-grupo]').forEach(b => b.classList.toggle('on', b.dataset.pvGrupo === PV.grupo));
+    if (PV.vista === 'base') renderColabTable();
+    else if (PV.vista === 'tablero') renderPersonasTablero();
+    else renderPersonasHistorial();
+    renderPvBar();
+  }
+
+  function renderPersonasTablero(){
+    const host = document.getElementById('pbGrid');
+    if (!host) return;
+    const hoy = hoyBogota();
+    const mapaZona = mapaZonaAsignadaEnFecha(selectedCD, hoy);
+    const v = asignacionVigenteEnFecha(selectedCD, hoy);
+    const rolDe = new Map(((v && v.personas) || []).map(x => [String(x.personId), x.rol]));
+    const q = PV.q.trim().toLowerCase();
+    const pasa = (p) => !q || (p.nombre || '').toLowerCase().includes(q) || (p.id || '').includes(q);
+    const corte = sumarDiasISO(hoy, -60);
+    const delGrupo = PEOPLE.filter(p => p.cd === selectedCD && p.grupo === PV.grupo && pasa(p));
+    const activos = delGrupo.filter(p => p.activo !== false);
+    const fuera = delGrupo.filter(p => p.activo === false && p.fechaBaja && p.fechaBaja >= corte).sort((a, b) => (b.fechaBaja || '').localeCompare(a.fechaBaja || ''));
+    let cols;
+    if (PV.grupo === 'UC') cols = [
+      { k: 'Poblaciones', tipo: 'zona', t: 'Poblaciones', ps: activos.filter(p => mapaZona.get(p.id) === 'Poblaciones') },
+      { k: 'Metro', tipo: 'zona', t: 'Metro', ps: activos.filter(p => mapaZona.get(p.id) === 'Metro') },
+      { k: '', tipo: 'zona', t: 'Sin zona', ps: activos.filter(p => !mapaZona.get(p.id)) },
+    ];
+    else if (PV.grupo === 'OL') cols = [
+      { k: 'A', tipo: 'turno', t: 'Turno A', ps: activos.filter(p => p.turno === 'A') },
+      { k: 'B', tipo: 'turno', t: 'Turno B', ps: activos.filter(p => p.turno === 'B') },
+      { k: 'C', tipo: 'turno', t: 'Turno C', ps: activos.filter(p => p.turno === 'C') },
+      { k: '', tipo: 'turno', t: 'Sin turno', ps: activos.filter(p => !['A', 'B', 'C'].includes(p.turno)) },
+    ];
+    else cols = [{ k: '', tipo: 'ninguno', t: 'Activos', ps: activos }];
+    cols.push({ k: '__fuera', tipo: 'fuera', t: 'Fuera (últimos 60 días)', ps: fuera });
+    document.getElementById('pvTabHint').textContent = PV.grupo === 'UC'
+      ? 'Arrastra una persona (o varias seleccionadas) a otra columna, o márcalas y usa "Mover a…". La zona sale de la asignación NOMINAS vigente hoy; al soltar eliges desde qué fecha aplica y ves el efecto antes de guardar.'
+      : PV.grupo === 'OL'
+        ? 'El turno base es informativo por ahora: cualquier persona de Almacén puede marcar en cualquier turno. Arrastra para cambiarlo o dar de baja.'
+        : 'Arrastra a "Fuera" para dar de baja o desde "Fuera" para reactivar.';
+    host.innerHTML = cols.map((c, i) => `
+      <div class="pb-col ${c.tipo === 'fuera' ? 'fuera' : ''}" data-col="${i}">
+        <div class="pb-head">${escP(c.t)}<span>${c.ps.length}</span></div>
+        <div class="pb-list">
+          ${c.ps.length ? c.ps.map(p => `
+            <div class="pb-card ${PV.sel.has(p.id) ? 'sel' : ''}" draggable="true" data-id="${escP(p.id)}">
+              <div style="min-width:0;"><b>${escP(p.nombre)}</b>
+                <small>${escP(p.cargo || '—')}${rolDe.get(p.id) && !(p.cargo || '').toLowerCase().includes(rolDe.get(p.id).toLowerCase()) ? ' · ' + escP(ROL_ABREV[rolDe.get(p.id)] || rolDe.get(p.id)) : ''}</small>
+                ${p.activo === false ? `<small>Baja ${escP(p.fechaBaja || '')}${p.motivoBaja ? ' · ' + escP(p.motivoBaja) : ''}</small>` : ''}
+              </div>
+              <button class="pb-edit" data-edit="${escP(p.id)}" title="Editar datos" aria-label="Editar ${escP(p.nombre)}">✎</button>
+            </div>`).join('') : '<div class="pb-empty">Nadie aquí</div>'}
+        </div>
+      </div>`).join('');
+    host.querySelectorAll('.pb-card').forEach(card => {
+      const id = card.dataset.id;
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.pb-edit')) return;
+        if (PV.sel.has(id)) PV.sel.delete(id); else PV.sel.add(id);
+        card.classList.toggle('sel', PV.sel.has(id)); renderPvBar();
+      });
+      card.addEventListener('dragstart', (e) => {
+        const ids = PV.sel.has(id) ? [...PV.sel] : [id];
+        PV.drag = ids; card.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', ids.join(',')); e.dataTransfer.effectAllowed = 'move';
+      });
+      card.addEventListener('dragend', () => { PV.drag = null; card.classList.remove('dragging'); host.querySelectorAll('.pb-col.over').forEach(c => c.classList.remove('over')); });
+    });
+    host.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); openColabModal(b.dataset.edit); }));
+    host.querySelectorAll('.pb-col').forEach(colEl => {
+      const c = cols[+colEl.dataset.col];
+      colEl.addEventListener('dragover', (e) => { if (PV.drag) { e.preventDefault(); colEl.classList.add('over'); } });
+      colEl.addEventListener('dragleave', (e) => { if (!colEl.contains(e.relatedTarget)) colEl.classList.remove('over'); });
+      colEl.addEventListener('drop', (e) => {
+        e.preventDefault(); colEl.classList.remove('over');
+        const ids = PV.drag || (e.dataTransfer.getData('text/plain') || '').split(',').filter(Boolean);
+        PV.drag = null;
+        if (!ids.length) return;
+        const ps = ids.map(personaPorId).filter(Boolean);
+        if (c.tipo === 'fuera'){ abrirBajaAltaPV(ids, 'baja'); return; }
+        const inactivos = ps.filter(p => p.activo === false).map(p => p.id);
+        if (inactivos.length){ abrirBajaAltaPV(inactivos, 'alta', { zona: c.tipo === 'zona' ? c.k : '' }); return; }
+        if (c.tipo === 'zona' || c.tipo === 'turno') abrirMoverPV(ids, { tipo: c.tipo, a: c.k });
+      });
+    });
+  }
+
+  function renderPersonasHistorial(){
+    const host = document.getElementById('pvHistBody');
+    if (!host) return;
+    const q = (document.getElementById('pvHistQ').value || '').trim().toLowerCase();
+    const todos = movimientosDeCD();
+    const deshechos = new Set(todos.filter(m => m.deshace).map(m => m.deshace));
+    const filas = todos.filter(m => {
+      const p = personaPorId(m._id);
+      return !q || ((p && p.nombre) || '').toLowerCase().includes(q) || m._id.includes(q);
+    }).sort((a, b) => (b.en || '').localeCompare(a.en || '')).slice(0, 400);
+    const ultimo = loteDeshacible();
+    const btn = document.getElementById('pvUndoBtn');
+    btn.disabled = !ultimo;
+    document.getElementById('pvUndoInfo').textContent = ultimo ? 'Último lote: ' + descripcionLote(ultimo).replace(/&[a-z]+;/g, '') : 'No hay lotes para deshacer.';
+    const etiqueta = (m) => {
+      if (m.tipo === 'baja') return `Baja${m.motivo ? ' (' + escP(m.motivo) + ')' : ''}`;
+      if (m.tipo === 'alta') return 'Reactivada';
+      const nom = { zona: 'Zona', turno: 'Turno', grupo: 'Grupo', cd: 'CD' }[m.tipo] || m.tipo;
+      return `${nom}: ${escP(m.tipo === 'zona' || m.tipo === 'turno' ? nombreZonaTurno(m.tipo, m.de) : (m.de || '—'))} → <b>${escP(m.tipo === 'zona' || m.tipo === 'turno' ? nombreZonaTurno(m.tipo, m.a) : (m.a || '—'))}</b>`;
+    };
+    host.innerHTML = filas.length ? filas.map(m => {
+      const p = personaPorId(m._id);
+      const estado = m.deshace ? 'Deshacer' : (deshechos.has(m.lote) ? 'Deshecho' : '');
+      return `<tr style="${deshechos.has(m.lote) ? 'opacity:.55;' : ''}">
+        <td>${escP(m.desde || '')}</td>
+        <td><b>${escP((p && p.nombre) || m._id)}</b><div style="font-size:11px; color:var(--text-faint);">${escP(m._id)}</div></td>
+        <td>${etiqueta(m)}</td>
+        <td>${escP(m.motivo || '—')}</td>
+        <td>${escP(m.por || '—')}</td>
+        <td>${escP(fmtFechaHora(m.en))}</td>
+        <td>${estado ? `<span class="pill">${estado}</span>` : ''}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="7"><div class="empty-state">Todavía no hay movimientos registrados desde esta pantalla.</div></td></tr>';
+  }
+
   function renderColabTable(){
     const searchInput = document.getElementById('searchGlobal');
     const rutinaSelect = document.getElementById('filterRutinaGlobal');
     const pilarSelect = document.getElementById('filterPilarGlobal');
     const estadoSelect = document.getElementById('filterEstadoGlobal');
+    // Conserva los filtros que ya escribió la persona: este render también se
+    // dispara cuando llegan cambios en vivo.
+    const previos = { q: searchInput.value, r: rutinaSelect.value, p: pilarSelect.value, e: estadoSelect.value };
 
     const rutinasSet = new Set(); const pilaresSet = new Set();
-    PEOPLE.filter(p=>p.cd===selectedCD).forEach(p=>{ rutinasDeColaborador(p).forEach(r=>rutinasSet.add(r)); if(p.pilar) pilaresSet.add(p.pilar); });
-    rutinaSelect.innerHTML = '<option value="">Todas las rutinas</option>' + Array.from(rutinasSet).sort().map(r=>`<option value="${r}">${r}</option>`).join('');
-    pilarSelect.innerHTML = '<option value="">Todos los pilares</option>' + Array.from(pilaresSet).sort().map(p=>`<option value="${p}">${p}</option>`).join('');
+    PEOPLE.filter(p => p.cd === selectedCD).forEach(p => { rutinasDeColaborador(p).forEach(r => rutinasSet.add(r)); if (p.pilar) pilaresSet.add(p.pilar); });
+    rutinaSelect.innerHTML = '<option value="">Todas las rutinas</option>' + Array.from(rutinasSet).sort().map(r => `<option value="${escP(r)}">${escP(r)}</option>`).join('');
+    pilarSelect.innerHTML = '<option value="">Todos los pilares</option>' + Array.from(pilaresSet).sort().map(p => `<option value="${escP(p)}">${escP(p)}</option>`).join('');
+    searchInput.value = previos.q; rutinaSelect.value = previos.r; pilarSelect.value = previos.p; estadoSelect.value = previos.e;
 
     function refresh(){
       const q = searchInput.value.trim().toLowerCase();
       const rf = rutinaSelect.value, pf = pilarSelect.value, ef = estadoSelect.value;
+      const mapaZona = mapaZonaAsignadaEnFecha(selectedCD, hoyBogota());
       let list = PEOPLE.filter(p => p.cd === selectedCD);
-      if (q) list = list.filter(p => p.nombre.toLowerCase().includes(q) || (p.id||'').includes(q));
+      if (q) list = list.filter(p => p.nombre.toLowerCase().includes(q) || (p.id || '').includes(q));
       if (rf) list = list.filter(p => rutinasDeColaborador(p).includes(rf));
       if (pf) list = list.filter(p => p.pilar === pf);
       if (ef === 'activo') list = list.filter(p => p.activo);
       if (ef === 'inactivo') list = list.filter(p => !p.activo);
 
       const tbody = document.getElementById('colabBody');
-      tbody.innerHTML = list.map(p => `
+      tbody.innerHTML = list.map(p => {
+        const zt = p.activo === false ? '—' : (p.grupo === 'UC'
+          ? (mapaZona.get(p.id) ? `<span class="pill">${escP(mapaZona.get(p.id))}</span>` : '<span class="pill red">Sin zona</span>')
+          : (p.grupo === 'OL' ? (p.turno ? `<span class="pill">Turno ${escP(p.turno)}</span>` : '<span class="pill">Sin turno</span>') : '—'));
+        return `
         <tr style="${p.activo ? '' : 'opacity:.5;'}">
-          <td><div class="cell-name"><div class="cell-av">${initials(p.nombre)}</div><div><b>${p.nombre}</b></div></div></td>
-          <td>${p.id || '—'}</td>
-          <td>${p.cargo || '—'}</td>
+          <td><input type="checkbox" class="pv-chk" data-sel-id="${escP(p.id)}" ${PV.sel.has(p.id) ? 'checked' : ''} aria-label="Elegir ${escP(p.nombre)}"></td>
+          <td><div class="cell-name"><div class="cell-av">${escP(initials(p.nombre))}</div><div><b>${escP(p.nombre)}</b></div></div></td>
+          <td>${escP(p.id || '—')}</td>
+          <td>${escP(p.cargo || '—')}</td>
           <td><span class="pill">${p.cd === 'Villavicencio' ? 'VVC' : 'YOP'}</span></td>
-          <td><span class="pill">${p.grupo || '—'}</span></td>
-          <td><span class="pill gold">${p.pilar || '—'}</span></td>
-          <td>${(() => { const rp = rutinasDeColaborador(p); return rp.length ? rp.map(r => `<span class="rutina-chip">${r}</span>`).join('') : '<span class="pill red">Sin asignar</span>'; })()}</td>
+          <td><span class="pill">${escP(p.grupo || '—')}</span></td>
+          <td>${zt}</td>
+          <td><span class="pill gold">${escP(p.pilar || '—')}</span></td>
+          <td>${(() => { const rp = rutinasDeColaborador(p); return rp.length ? rp.map(r => `<span class="rutina-chip">${escP(r)}</span>`).join('') : '<span class="pill red">Sin asignar</span>'; })()}</td>
           <td>
-            <span class="status-toggle" data-toggle-id="${p.id}">
+            <span class="status-toggle" data-toggle-id="${escP(p.id)}" title="${p.activo ? 'Dar de baja' : 'Reactivar'}">
               <span class="status-dot ${p.activo ? '' : 'off'}"></span>${p.activo ? 'Activo' : 'Inactivo'}
             </span>
           </td>
           <td>
             <div class="row-actions">
-              <div class="icon-mini" data-edit-id="${p.id}" title="Editar">
+              <div class="icon-mini" data-edit-id="${escP(p.id)}" title="Editar datos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              </div>
-              <div class="icon-mini danger" data-delete-id="${p.id}" title="Eliminar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </div>
             </div>
           </td>
-        </tr>
-      `).join('');
-      if (list.length === 0) tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">Sin resultados.</div></td></tr>';
+        </tr>`;
+      }).join('');
+      if (list.length === 0) tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">Sin resultados.</div></td></tr>';
 
       tbody.querySelectorAll('[data-edit-id]').forEach(el => el.addEventListener('click', () => openColabModal(el.dataset.editId)));
-      tbody.querySelectorAll('[data-delete-id]').forEach(el => el.addEventListener('click', () => deleteColaborador(el.dataset.deleteId)));
-      tbody.querySelectorAll('[data-toggle-id]').forEach(el => el.addEventListener('click', () => toggleColaboradorEstado(el.dataset.toggleId)));
+      tbody.querySelectorAll('[data-toggle-id]').forEach(el => el.addEventListener('click', () => {
+        const p = personaPorId(el.dataset.toggleId);
+        if (p) abrirBajaAltaPV([p.id], p.activo === false ? 'alta' : 'baja');
+      }));
+      tbody.querySelectorAll('[data-sel-id]').forEach(el => el.addEventListener('change', () => {
+        if (el.checked) PV.sel.add(el.dataset.selId); else PV.sel.delete(el.dataset.selId);
+        renderPvBar();
+      }));
+      const todos = document.getElementById('pvSelAll');
+      if (todos){
+        todos.checked = list.length > 0 && list.every(p => PV.sel.has(p.id));
+        todos.onchange = () => {
+          list.forEach(p => { if (todos.checked) PV.sel.add(p.id); else PV.sel.delete(p.id); });
+          tbody.querySelectorAll('[data-sel-id]').forEach(el => { el.checked = todos.checked; });
+          renderPvBar();
+        };
+      }
     }
-    searchInput.value=''; rutinaSelect.value=''; pilarSelect.value=''; estadoSelect.value='';
     searchInput.oninput = refresh; rutinaSelect.onchange = refresh; pilarSelect.onchange = refresh; estadoSelect.onchange = refresh;
     refresh();
     document.getElementById('btnNuevoColaborador').onclick = () => openColabModal(null);
   }
+
+  // ================= Indicadores diarios =================
+  // Tres capas para no gastar lecturas:
+  //  1) El admin carga un Excel (una fila por persona; arriba de cada columna va la
+  //     regla de cuándo se dispara). Se guarda UN documento por persona y por mes:
+  //     indicadores/{cédula}_{aaaa-mm}  (defs + dias{fecha:{v:{...}, pq:{...}}}).
+  //  2) "Mi indicador": la persona escribe su cédula y se hace 1 getDoc (2 si es
+  //     inicio de mes). Nunca se consulta una colección ni se abre un listener.
+  //  3) Los 5 Porqués viven en porques/{cd}_{equipo}_{fecha}_{indicador}; su estado
+  //     también se copia en dias.{fecha}.pq de cada miembro del equipo para que la
+  //     consulta siga costando 1 lectura.
+  const colIndicadores = collection(db, 'indicadores');
+  const colPorques = collection(db, 'porques');
+  const IND = { sub: 'resumen', cache: {}, lecturas: 0, mes: '', fecha: '', clave: '', soloRojo: true, q: '', up: null, pq: null, ultimaCarga: null };
+  const PQ_ESTADO = { '': 'Pendiente', enviado: 'En revisión', reclamo: 'Reclamo', devuelto: 'Devuelto', aprobado: 'Aprobado', cerrado: 'Cerrado', anulado: 'Dato corregido' };
+  const pqPill = (e) => `<span class="ind-pq ${e || 'vacio'}">${PQ_ESTADO[e || ''] || escP(e)}</span>`;
+  const mesDe = (f) => String(f).slice(0, 7);
+  const fmtNum = (v) => Number(v).toLocaleString('es-CO', { maximumFractionDigits: 1 });
+  const unidadTxt = (u) => !u ? '' : (u === '%' ? ' %' : ' ' + u);
+  const idSeguro = (s) => String(s).replace(/[^A-Za-z0-9_-]/g, '-');
+  const idPorque = (cd, equipo, fecha, clave) => idSeguro(`${cd}_${equipo}_${fecha}_${clave}`);
+  const diaCorto = (f) => { const p = String(f).split('-'); return `${p[2]}/${p[1]}`; };
+  const diaLargo = (f) => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+  const slugInd = (t) => normTxt(String(t).replace(/\(.*?\)/g, '')).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'indicador';
+
+  // Regla escrita en Excel: "> 15 %  ·  Responde: RR" → { op:'>', meta:15, resp:'RR' }
+  function parseRegla(texto){
+    const t = String(texto == null ? '' : texto);
+    if (!t.trim()) return null;
+    let op = null, meta = null;
+    let m = t.match(/(>=|<=|≥|≤|>|<)\s*(-?\d+(?:[.,]\d+)?)/);
+    if (m){ op = m[1].replace('≥', '>=').replace('≤', '<='); meta = parseFloat(m[2].replace(',', '.')); }
+    else {
+      const n = normTxt(t);
+      m = n.match(/(mayor o igual|menor o igual|mayor|menor|superior|inferior|mas de|menos de)\D*?(-?\d+(?:[.,]\d+)?)/);
+      if (m){ op = m[1] === 'mayor o igual' ? '>=' : m[1] === 'menor o igual' ? '<=' : (/mayor|superior|mas/.test(m[1]) ? '>' : '<'); meta = parseFloat(m[2].replace(',', '.')); }
+    }
+    if (op == null || !isFinite(meta)) return null;
+    return { op, meta, resp: /persona|propio|individual|cada uno/.test(normTxt(t)) ? 'persona' : 'RR' };
+  }
+  function fueraDeMeta(def, v){
+    if (!def || v == null || !isFinite(v) || !def.op) return false;
+    switch (def.op){ case '>': return v > def.meta; case '>=': return v >= def.meta; case '<': return v < def.meta; case '<=': return v <= def.meta; }
+    return false;
+  }
+  const metaTexto = (def) => !def || !def.op ? '' : 'Meta: ' + ({ '>': '≤', '>=': '<', '<': '≥', '<=': '>' }[def.op]) + ' ' + fmtNum(def.meta) + unidadTxt(def.unidad);
+  const reglaTexto = (def) => !def || !def.op ? 'sin regla' : def.op.replace('>=', '≥').replace('<=', '≤') + ' ' + fmtNum(def.meta) + unidadTxt(def.unidad);
+  function parseValor(v){
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    const s = String(v).replace('%', '').replace(/\s/g, '');
+    if (!s) return null;
+    const n = parseFloat(s.replace(',', '.'));
+    return isFinite(n) ? n : null;
+  }
+
+  // ---------- Lectura del Excel ----------
+  function parseIndicadoresWorkbook(wb, fechaPorDefecto){
+    const nombreHoja = wb.SheetNames.find(n => normTxt(n) === 'indicadores') || wb.SheetNames[0];
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[nombreHoja], { header: 1, raw: true, defval: null, blankrows: false });
+    const esCed = (c) => ['cedula', 'cc', 'documento', 'identificacion', 'cedula de ciudadania', 'nro documento'].includes(normTxt(c));
+    const hi = rows.findIndex((r, i) => i < 15 && r.some(esCed));
+    if (hi < 0) return { error: 'No encontré la columna "Cédula" en las primeras filas del archivo.' };
+    const head = rows[hi].map(c => String(c == null ? '' : c).trim());
+    const col = (nombres) => head.findIndex(h => nombres.includes(normTxt(h)));
+    const iCed = head.findIndex(esCed), iNom = col(['nombre', 'nombres', 'colaborador']), iRol = col(['rol']),
+      iTrip = col(['tripulacion', 'placa', 'equipo', 'ruta']), iFec = col(['fecha', 'dia']);
+    const fijos = new Set([iCed, iNom, iRol, iTrip, iFec].filter(i => i >= 0));
+    const hayRegla = (r) => !!r && head.some((h, i) => !fijos.has(i) && h && parseRegla(r[i]));
+    let ri = -1;
+    if (hi > 0 && hayRegla(rows[hi - 1])) ri = hi - 1; else if (hayRegla(rows[hi + 1])) ri = hi + 1;
+    const advertencias = [];
+    const defs = [];
+    head.forEach((h, i) => {
+      if (fijos.has(i) || !h) return;
+      const r = ri >= 0 ? parseRegla(rows[ri][i]) : null;
+      const par = h.match(/\(([^)]*)\)/);
+      const reglaTxt = ri >= 0 ? String(rows[ri][i] == null ? '' : rows[ri][i]) : '';
+      defs.push({
+        col: i, clave: slugInd(h), nombre: h.replace(/\s*\([^)]*\)\s*/g, ' ').trim() || h,
+        unidad: par ? par[1].trim() : (/%/.test(reglaTxt) ? '%' : ''),
+        op: r ? r.op : '', meta: r ? r.meta : null, resp: r ? r.resp : 'RR', sinRegla: !r,
+      });
+    });
+    const usadas = new Set(); defs.forEach(d => { while (usadas.has(d.clave)) d.clave += '_2'; usadas.add(d.clave); });
+    const filas = [];
+    let sinCed = 0, sinFecha = 0;
+    rows.forEach((r, i) => {
+      if (i <= hi || i === ri) return;
+      const ced = String(r[iCed] == null ? '' : r[iCed]).replace(/\D/g, '');
+      if (ced.length < 5){ if (r.some(c => c != null && c !== '')) sinCed++; return; }
+      const fecha = iFec >= 0 ? fechaDeCelda(r[iFec]) : fechaPorDefecto;
+      if (!fecha){ sinFecha++; return; }
+      const vals = {};
+      defs.forEach(d => { const v = parseValor(r[d.col]); if (v != null) vals[d.clave] = v; });
+      filas.push({
+        ced, fecha, vals,
+        nombre: iNom >= 0 ? String(r[iNom] == null ? '' : r[iNom]).trim() : '',
+        rol: iRol >= 0 ? String(r[iRol] == null ? '' : r[iRol]).trim() : '',
+        trip: iTrip >= 0 ? String(r[iTrip] == null ? '' : r[iTrip]).trim() : '',
+      });
+    });
+    // Una persona/día repetida: queda la última fila.
+    const unicas = new Map(); filas.forEach(f => unicas.set(f.ced + '|' + f.fecha, f));
+    const lista = [...unicas.values()];
+    if (lista.length < filas.length) advertencias.push(`${filas.length - lista.length} fila(s) repetidas (misma cédula y fecha): se usó la última.`);
+    if (sinCed) advertencias.push(`${sinCed} fila(s) sin una cédula válida: se omitieron.`);
+    if (sinFecha) advertencias.push(`${sinFecha} fila(s) sin fecha: se omitieron.`);
+    // Porcentajes guardados como fracción (0,155 en vez de 15,5)
+    defs.forEach(d => {
+      const vs = lista.map(f => f.vals[d.clave]).filter(v => v != null);
+      if (d.unidad === '%' && vs.length && Math.max(...vs) <= 1 && (d.meta == null || d.meta > 1)){
+        lista.forEach(f => { if (f.vals[d.clave] != null) f.vals[d.clave] = Math.round(f.vals[d.clave] * 10000) / 100; });
+        advertencias.push(`"${d.nombre}" venía como fracción (0,15): lo convertí a porcentaje (15).`);
+      }
+    });
+    const utiles = defs.filter(d => lista.some(f => f.vals[d.clave] != null));
+    if (!utiles.length) return { error: 'No encontré valores numéricos en las columnas de indicadores.' };
+    utiles.filter(d => d.sinRegla).forEach(d => advertencias.push(`"${d.nombre}" no trae regla arriba: elige abajo cuándo se dispara o quedará sin semáforo.`));
+    const fechas = [...new Set(lista.map(f => f.fecha))].sort();
+    const noEstan = [...new Set(lista.map(f => f.ced))].filter(c => !PEOPLE.some(p => p.id === c));
+    if (noEstan.length) advertencias.push(`${noEstan.length} cédula(s) no están en Personas (se publican igual, pero revisa que estén bien escritas).`);
+    return { defs: utiles, filas: lista, fechas, advertencias, hoja: nombreHoja };
+  }
+
+  // Una carga se convierte en un documento por persona y mes.
+  function construirDocsIndicadores(up){
+    const cd = selectedCD;
+    const filas = up.filas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const equipos = new Map();
+    filas.forEach(f => { if (!f.trip) return; const k = f.trip + '|' + f.fecha; if (!equipos.has(k)) equipos.set(k, new Map()); equipos.get(k).set(f.ced, f); });
+    const rolDe = (f) => {
+      if (f.rol) return f.rol;
+      const v = asignacionVigenteEnFecha(cd, f.fecha);
+      const e = v && (v.personas || []).find(x => String(x.personId) === f.ced);
+      if (e && e.rol) return e.rol;
+      const p = PEOPLE.find(x => x.id === f.ced);
+      return p ? rolSugeridoPorCargo(p.cargo) : '';
+    };
+    const esRR = (rol) => /responsable/.test(normTxt(rol)) || normTxt(rol) === 'rr';
+    const nombreDe = (f) => f.nombre || (PEOPLE.find(x => x.id === f.ced) || {}).nombre || f.ced;
+    const personas = new Map();
+    filas.forEach(f => {
+      const info = personas.get(f.ced) || { ced: f.ced, dias: {} };
+      info.nombre = nombreDe(f); info.rol = rolDe(f); info.trip = f.trip;
+      if (f.trip){
+        const mem = [...equipos.get(f.trip + '|' + f.fecha).values()];
+        info.equipo = mem.map(m => m.ced);
+        const rr = mem.find(m => esRR(rolDe(m)));
+        info.rr = rr ? rr.ced : ''; info.rrNombre = rr ? nombreDe(rr) : '';
+      } else { info.equipo = [f.ced]; info.rr = ''; info.rrNombre = ''; }
+      if (Object.keys(f.vals).length){ info.dias[f.fecha] = { v: { ...((info.dias[f.fecha] || {}).v || {}), ...f.vals } }; }
+      personas.set(f.ced, info);
+    });
+    const defs = {};
+    up.defs.forEach((d, i) => { defs[d.clave] = { nombre: d.nombre, op: d.op || '', meta: d.op ? d.meta : null, unidad: d.unidad || '', resp: d.resp || 'RR', orden: i }; });
+    const out = [];
+    personas.forEach(info => {
+      const porMes = {};
+      Object.entries(info.dias).forEach(([f, dd]) => { (porMes[mesDe(f)] = porMes[mesDe(f)] || {})[f] = dd; });
+      Object.entries(porMes).forEach(([mes, dias]) => out.push({
+        id: `${info.ced}_${mes}`, mes,
+        data: { cedula: info.ced, nombre: info.nombre, cd, mes, rol: info.rol, tripulacion: info.trip || '', equipo: info.equipo, rr: info.rr, rrNombre: info.rrNombre, defs, dias, actualizado: new Date().toISOString() },
+      }));
+    });
+    return out;
+  }
+
+  async function publicarIndicadores(up){
+    const docs = construirDocsIndicadores(up);
+    for (let i = 0; i < docs.length; i += 400){
+      const batch = writeBatch(db);
+      docs.slice(i, i + 400).forEach(d => batch.set(doc(colIndicadores, d.id), d.data, { merge: true }));
+      await batch.commit();
+    }
+    docs.forEach(d => { delete IND.cache[selectedCD + '|' + d.mes]; });
+    return docs.length;
+  }
+
+  // ---------- Lectura de un mes (admin) ----------
+  async function cargarMesIndicadores(mes, forzar){
+    const k = selectedCD + '|' + mes;
+    if (!forzar && IND.cache[k]) return IND.cache[k];
+    const snap = await getDocs(query(colIndicadores, where('cd', '==', selectedCD), where('mes', '==', mes)));
+    IND.lecturas += Math.max(1, snap.size);
+    IND.cache[k] = { docs: snap.docs.map(d => ({ id: d.id, ...d.data() })), en: new Date().toISOString() };
+    return IND.cache[k];
+  }
+  function defsDeDocs(docs){
+    const defs = {};
+    docs.forEach(d => Object.entries(d.defs || {}).forEach(([k, v]) => { defs[k] = { ...(defs[k] || {}), ...v }; }));
+    return defs;
+  }
+  const clavesOrdenadas = (defs) => Object.keys(defs).sort((a, b) => (defs[a].orden || 0) - (defs[b].orden || 0));
+  // unidades (tripulación o persona) con su valor ese día, por indicador
+  function unidadesDelDia(docs, defs, fecha){
+    const out = {};
+    Object.keys(defs).forEach(k => { out[k] = new Map(); });
+    docs.forEach(d => {
+      const day = (d.dias || {})[fecha];
+      if (!day || !day.v) return;
+      Object.entries(day.v).forEach(([k, val]) => {
+        const def = defs[k]; if (!def) return;
+        const porEquipo = def.resp === 'RR' && d.tripulacion;
+        const key = porEquipo ? 'T:' + d.tripulacion : 'P:' + d.cedula;
+        let u = out[k].get(key);
+        if (!u){
+          u = { key, label: porEquipo ? d.tripulacion : (d.nombre || d.cedula), sub: porEquipo ? 'RR: ' + (d.rrNombre || '—') : (d.rol || ''), valor: val, fuera: fueraDeMeta(def, val), pq: '', personas: 0 };
+          out[k].set(key, u);
+        }
+        const e = (day.pq || {})[k]; if (e && !u.pq) u.pq = e;
+        u.personas++;
+      });
+    });
+    return out;
+  }
+
+  // ---------- Pestaña "Indicadores" (admin) ----------
+  function renderIndicadores(){
+    const seg = document.getElementById('indSeg');
+    const subs = ['resumen', 'cargar', 'porques'];
+    if (!seg.dataset.listo){
+      seg.dataset.listo = '1';
+      seg.querySelectorAll('[data-ind-sub]').forEach(b => b.addEventListener('click', () => { IND.sub = b.dataset.indSub; renderIndicadores(); }));
+    }
+    seg.style.setProperty('--i', subs.indexOf(IND.sub));
+    seg.querySelectorAll('[data-ind-sub]').forEach(b => b.classList.toggle('on', b.dataset.indSub === IND.sub));
+    document.getElementById('indResumen').hidden = IND.sub !== 'resumen';
+    document.getElementById('indCargar').hidden = IND.sub !== 'cargar';
+    document.getElementById('indPorques').hidden = IND.sub !== 'porques';
+    if (IND.sub === 'resumen') renderIndResumen();
+    else if (IND.sub === 'cargar') renderIndCargar();
+    else renderRevisionPanel(document.getElementById('indPorques'), 'admin');
+  }
+
+  async function renderIndResumen(forzar){
+    const host = document.getElementById('indResumen');
+    if (!IND.mes) IND.mes = mesDe(hoyBogota());
+    host.innerHTML = '<div class="empty-state">Cargando indicadores…</div>';
+    let datos;
+    try { datos = await cargarMesIndicadores(IND.mes, forzar); }
+    catch (e){ console.error('No se pudieron leer los indicadores:', e); host.innerHTML = '<div class="empty-state">No se pudieron leer los indicadores. Revisa la conexión y vuelve a abrir la pestaña.</div>'; return; }
+    const docs = datos.docs;
+    const barra = `<div class="filters" style="margin-bottom:12px;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-faint);">Mes <input type="month" id="indMes" value="${IND.mes}" style="width:175px;"></label>
+        <button class="btn-secondary" id="indRefrescar" style="flex:none; padding:7px 12px; font-size:12px;">Actualizar</button>
+        <span class="ind-meter">Datos leídos ${new Date(datos.en).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })} · ${docs.length} documento(s) · lecturas de esta pestaña en la sesión: ${IND.lecturas}</span>
+      </div>`;
+    const enlazar = () => {
+      const m = document.getElementById('indMes'); if (m) m.onchange = () => { IND.mes = m.value || IND.mes; IND.fecha = ''; renderIndResumen(); };
+      const r = document.getElementById('indRefrescar'); if (r) r.onclick = () => renderIndResumen(true);
+    };
+    if (!docs.length){
+      host.innerHTML = barra + '<div class="empty-state">Aún no hay indicadores cargados en este mes. Ve a "Cargar" para subir el Excel del día.</div>';
+      enlazar(); return;
+    }
+    const defs = defsDeDocs(docs);
+    const claves = clavesOrdenadas(defs);
+    const fechas = [...new Set(docs.flatMap(d => Object.keys(d.dias || {})))].sort();
+    if (!IND.fecha || !fechas.includes(IND.fecha)) IND.fecha = fechas[fechas.length - 1];
+    if (!IND.clave || !defs[IND.clave]) IND.clave = claves[0];
+    const delDia = unidadesDelDia(docs, defs, IND.fecha);
+    const kpis = claves.map(k => {
+      const us = [...delDia[k].values()], fuera = us.filter(u => u.fuera).length;
+      const cls = !defs[k].op || !us.length ? '' : (fuera ? 'rojo' : 'verde');
+      return `<button class="ind-kpi ${cls} ${k === IND.clave ? 'sel' : ''}" data-k="${escP(k)}">
+        <div class="l">${escP(defs[k].nombre)}</div>
+        <div class="v">${us.length ? fuera : '—'}<small> de ${us.length} fuera</small></div>
+        <div class="r">Se dispara si ${escP(reglaTexto(defs[k]))} · responde ${defs[k].resp === 'RR' ? 'el RR' : 'cada persona'}</div></button>`;
+    }).join('');
+    // Tendencia del indicador elegido: % de unidades fuera de meta por día
+    const defSel = defs[IND.clave];
+    const serie = fechas.map(f => { const us = [...unidadesDelDia(docs, defs, f)[IND.clave].values()]; const fu = us.filter(u => u.fuera).length; return { f, n: us.length, fu, pct: us.length ? Math.round(fu * 100 / us.length) : 0 }; });
+    const W = 900, H = 190, pl = 44, pr = 10, pt = 18, pb = 26, n = serie.length, paso = (W - pl - pr) / n, bw = Math.min(40, paso * 0.68);
+    const barras = serie.map((s, i) => {
+      const x = pl + (i + 0.5) * paso, h = Math.max(s.pct ? 3 : 2, (H - pt - pb) * s.pct / 100);
+      return `<g><rect class="bar ${s.f === IND.fecha ? 'hoy' : ''} ${s.fu ? '' : 'cero'}" data-f="${s.f}" x="${x - bw / 2}" y="${H - pb - h}" width="${bw}" height="${h}" rx="4"><title>${diaCorto(s.f)}: ${s.fu} de ${s.n} fuera de meta</title></rect>
+        <text x="${x}" y="${H - pb - h - 4}" text-anchor="middle">${s.fu}</text><text x="${x}" y="${H - 8}" text-anchor="middle">${diaCorto(s.f)}</text></g>`;
+    }).join('');
+    const chart = `<div class="ind-chart"><h4>${escP(defSel.nombre)}: tripulaciones o personas fuera de meta por día</h4>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fuera de meta por día">
+        <line class="gl" x1="${pl}" x2="${W - pr}" y1="${H - pb}" y2="${H - pb}"/><line class="gl" x1="${pl}" x2="${W - pr}" y1="${pt}" y2="${pt}" stroke-dasharray="3 4"/>
+        <text x="${pl - 6}" y="${pt + 4}" text-anchor="end">100%</text><text x="${pl - 6}" y="${H - pb + 4}" text-anchor="end">0</text>${barras}</svg>
+      <div class="ind-meter" style="padding-bottom:8px;">Toca una barra para ver ese día en la tabla. El número sobre la barra es la cantidad fuera de meta.</div></div>`;
+    // Tabla del día
+    const q = normTxt(IND.q);
+    const unidades = new Map();
+    claves.forEach(k => delDia[k].forEach((u, key) => { if (!unidades.has(key)) unidades.set(key, { key, label: u.label, sub: u.sub, celdas: {} }); unidades.get(key).celdas[k] = u; }));
+    let filas = [...unidades.values()].map(u => ({ ...u, nFuera: claves.filter(k => u.celdas[k] && u.celdas[k].fuera).length }));
+    if (IND.soloRojo) filas = filas.filter(u => u.nFuera);
+    if (q) filas = filas.filter(u => normTxt(u.label + ' ' + u.sub).includes(q));
+    filas.sort((a, b) => b.nFuera - a.nFuera || a.label.localeCompare(b.label, 'es'));
+    const celda = (k, u) => {
+      const c = u.celdas[k]; if (!c) return '<td class="ind-cell" style="color:var(--text-faint);">—</td>';
+      return `<td class="ind-cell ${c.fuera ? 'rojo' : (defs[k].op ? 'verde' : '')}">${fmtNum(c.valor)}${c.fuera ? `<small>${pqPill(c.pq)}</small>` : ''}</td>`;
+    };
+    const tabla = `<div class="table-wrap"><table><thead><tr><th>Tripulación / persona</th>${claves.map(k => `<th style="text-align:center;">${escP(defs[k].nombre)}<div style="font-weight:500; text-transform:none; letter-spacing:0;">${escP(reglaTexto(defs[k]))}</div></th>`).join('')}</tr></thead>
+      <tbody>${filas.length ? filas.map(u => `<tr><td><b>${escP(u.label)}</b><div style="font-size:11px; color:var(--text-faint);">${escP(u.sub)}</div></td>${claves.map(k => celda(k, u)).join('')}</tr>`).join('') : `<tr><td colspan="${claves.length + 1}"><div class="empty-state">${IND.soloRojo ? 'Nadie está fuera de meta ese día.' : 'Sin resultados.'}</div></td></tr>`}</tbody></table></div>`;
+    host.innerHTML = barra + `<div class="filters" style="margin-bottom:10px;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-faint);">Día
+          <select id="indFecha">${fechas.slice().reverse().map(f => `<option value="${f}" ${f === IND.fecha ? 'selected' : ''}>${diaLargo(f)}</option>`).join('')}</select></label>
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px;"><input type="checkbox" id="indSoloRojo" ${IND.soloRojo ? 'checked' : ''}> Solo fuera de meta</label>
+        <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="indQ" placeholder="Tripulación o nombre…" value="${escP(IND.q)}"></div>
+      </div><div class="ind-kpis">${kpis}</div>${chart}${tabla}`;
+    enlazar();
+    host.querySelectorAll('.ind-kpi').forEach(b => b.onclick = () => { IND.clave = b.dataset.k; renderIndResumen(); });
+    host.querySelectorAll('.ind-chart .bar').forEach(b => b.onclick = () => { IND.fecha = b.dataset.f; renderIndResumen(); });
+    document.getElementById('indFecha').onchange = (e) => { IND.fecha = e.target.value; renderIndResumen(); };
+    document.getElementById('indSoloRojo').onchange = (e) => { IND.soloRojo = e.target.checked; renderIndResumen(); };
+    document.getElementById('indQ').oninput = (e) => { IND.q = e.target.value; clearTimeout(IND.qt); IND.qt = setTimeout(() => { renderIndResumen(); const i = document.getElementById('indQ'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
+  }
+
+  // ---------- Cargar ----------
+  function renderIndCargar(){
+    const host = document.getElementById('indCargar');
+    if (host.dataset.listo){ renderIndPreview(); return; }
+    host.dataset.listo = '1';
+    host.innerHTML = `<div class="rv-card">
+        <h5>Cargar indicadores del día</h5>
+        <div class="rv-sub">Excel con una fila por persona. Arriba de cada columna de indicador va la regla de cuándo se dispara (por ejemplo "&gt; 15 % · Responde: RR"). Puedes subir varios días en el mismo archivo si trae la columna Fecha.</div>
+        <div class="descanso-card-row">
+          <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-faint);">Fecha si el archivo no la trae
+            <input type="date" id="indFechaDef" style="width:140px;"></label>
+          <input type="file" id="indFile" accept=".xlsx,.xls" style="display:none;">
+          <button class="btn-secondary" id="indElegir" style="flex:none; padding:8px 14px; font-size:12px;">Elegir archivo…</button>
+          <span id="indFileName" style="font-size:12px; color:var(--text-faint);">Ningún archivo elegido.</span>
+        </div>
+        <div id="indPreview"></div>
+      </div>`;
+    document.getElementById('indFechaDef').value = sumarDiasISO(hoyBogota(), -1);
+    document.getElementById('indElegir').onclick = () => document.getElementById('indFile').click();
+    document.getElementById('indFile').onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      document.getElementById('indFileName').textContent = f.name;
+      const box = document.getElementById('indPreview');
+      try {
+        const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+        const r = parseIndicadoresWorkbook(wb, document.getElementById('indFechaDef').value);
+        if (r.error){ IND.up = null; box.innerHTML = `<div class="ind-warn">${escP(r.error)}</div>`; return; }
+        IND.up = { ...r, archivo: f.name, publicado: false };
+        renderIndPreview();
+      } catch (err){ console.error('No se pudo leer el Excel:', err); IND.up = null; box.innerHTML = '<div class="ind-warn">No pude leer ese archivo. Verifica que sea un Excel (.xlsx) sin contraseña.</div>'; }
+      e.target.value = '';
+    };
+  }
+  function renderIndPreview(){
+    const box = document.getElementById('indPreview');
+    if (!box) return;
+    const up = IND.up;
+    if (!up){ box.innerHTML = ''; return; }
+    const ultima = up.fechas[up.fechas.length - 1];
+    const personas = new Set(up.filas.map(f => f.ced)).size;
+    const fila = (d) => {
+      const vals = up.filas.filter(f => f.fecha === ultima && f.vals[d.clave] != null);
+      const fuera = vals.filter(f => fueraDeMeta(d, f.vals[d.clave]));
+      const llave = (f) => d.resp === 'RR' && f.trip ? 'T' + f.trip : 'P' + f.ced;
+      const unidades = new Set(fuera.map(llave)).size;
+      const total = new Set(vals.map(llave)).size;
+      return `<tr data-c="${escP(d.clave)}"><td><b>${escP(d.nombre)}</b></td>
+        <td><select data-f="op"><option value="" ${!d.op ? 'selected' : ''}>Sin regla</option>${['>', '>=', '<', '<='].map(o => `<option value="${o}" ${d.op === o ? 'selected' : ''}>${o.replace('>=', '≥').replace('<=', '≤')}</option>`).join('')}</select>
+          <input type="number" step="any" data-f="meta" value="${d.meta == null ? '' : d.meta}" ${!d.op ? 'disabled' : ''}></td>
+        <td><input type="text" data-f="unidad" value="${escP(d.unidad)}" style="width:70px;"></td>
+        <td><select data-f="resp"><option value="RR" ${d.resp === 'RR' ? 'selected' : ''}>RR de la tripulación</option><option value="persona" ${d.resp === 'persona' ? 'selected' : ''}>La persona</option></select></td>
+        <td class="ind-cell">${d.op ? `<b style="color:${unidades ? 'var(--danger-text)' : 'var(--ok)'};">${unidades}</b> de ${total}` : '—'}</td></tr>`;
+    };
+    box.innerHTML = `<div style="font-size:13px; margin:12px 0 6px;"><b>${up.filas.length}</b> filas · <b>${personas}</b> personas · ${up.fechas.length === 1 ? 'día ' + ultima : up.fechas.length + ' días (' + up.fechas[0] + ' a ' + ultima + ')'} · hoja "${escP(up.hoja)}"</div>
+      ${up.advertencias.map(a => `<div class="ind-warn">${escP(a)}</div>`).join('')}
+      <div class="table-wrap ind-up-table"><table><thead><tr><th>Indicador</th><th>Se dispara si</th><th>Unidad</th><th>Responde</th><th style="text-align:center;">Fuera de meta el ${diaCorto(ultima)}</th></tr></thead><tbody>${up.defs.map(fila).join('')}</tbody></table></div>
+      <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn-primary" id="indPublicar" style="flex:none; width:auto; padding:10px 22px; box-shadow:none;" ${up.publicado ? 'disabled' : ''}>${up.publicado ? 'Publicado' : 'Publicar indicadores'}</button>
+        <span class="ind-meter">Se escribe un documento por persona y mes (aprox. ${personas}). Si el día ya estaba cargado, se reemplazan solo esos valores.</span>
+      </div><div id="indPubMsg"></div>`;
+    box.querySelectorAll('tr[data-c]').forEach(tr => tr.querySelectorAll('[data-f]').forEach(el => el.onchange = () => {
+      const d = up.defs.find(x => x.clave === tr.dataset.c); const k = el.dataset.f;
+      if (k === 'meta') d.meta = el.value === '' ? null : parseFloat(el.value);
+      else if (k === 'op'){ d.op = el.value; if (d.op && d.meta == null) d.meta = 0; }
+      else d[k] = el.value.trim();
+      up.publicado = false; renderIndPreview();
+    }));
+    document.getElementById('indPublicar').onclick = async () => {
+      const btn = document.getElementById('indPublicar'); btn.disabled = true; btn.textContent = 'Publicando…';
+      try {
+        const n = await publicarIndicadores(up);
+        up.publicado = true;
+        IND.fecha = ultima; IND.mes = mesDe(ultima);
+        renderIndPreview();
+        document.getElementById('indPubMsg').innerHTML = `<div class="ind-ok-msg">Listo: ${n} documento(s) publicados. Ya se ven en "Resumen" y las personas pueden consultar su indicador con su cédula.</div>`;
+      } catch (e){
+        console.error('No se pudo publicar:', e);
+        btn.disabled = false; btn.textContent = 'Publicar indicadores';
+        document.getElementById('indPubMsg').innerHTML = '<div class="ind-warn">No se pudo publicar completo. Vuelve a intentarlo: es seguro repetirlo, solo reemplaza los mismos valores.</div>';
+      }
+    };
+  }
+
+  // ---------- Revisión de 5 Porqués (admin y líder) ----------
+  const CRITERIOS_PQ = ['El dato fue validado antes de buscar causas', 'Cada porqué explica el anterior', 'La causa raíz está en el proceso o la condición, no en una persona', 'La acción corrige la causa raíz y tiene responsable y fecha'];
+  async function renderRevisionPanel(host, modo){
+    host.innerHTML = '<div class="empty-state">Cargando 5 Porqués…</div>';
+    let items = [];
+    try {
+      const snaps = await Promise.all(['enviado', 'reclamo', 'aprobado'].map(e => getDocs(query(colPorques, where('cd', '==', selectedCD), where('estado', '==', e)))));
+      snaps.forEach(s => { IND.lecturas += Math.max(1, s.size); s.docs.forEach(d => items.push({ id: d.id, ...d.data() })); });
+    } catch (e){ console.error('No se pudieron leer los 5 Porqués:', e); host.innerHTML = '<div class="empty-state">No se pudieron leer los 5 Porqués. Revisa la conexión.</div>'; return; }
+    IND.pq = { items, host, modo };
+    pintarRevision();
+  }
+  function valoresDespues(it){
+    const datos = IND.cache[selectedCD + '|' + mesDe(it.fecha)] || IND.cache[selectedCD + '|' + mesDe(sumarDiasISO(it.fecha, 5))];
+    if (!datos) return '';
+    const d = datos.docs.find(x => (it.miembros || [it.cedula]).includes(x.cedula) && x.dias);
+    if (!d) return '';
+    const def = (d.defs || {})[it.ind];
+    const pts = Object.keys(d.dias).filter(f => f > it.fecha && (d.dias[f].v || {})[it.ind] != null).sort().slice(0, 5);
+    if (!pts.length) return '<div class="ind-meter">Todavía no hay días posteriores cargados para ver si funcionó.</div>';
+    return `<div class="ind-meter">Después de la acción: ${pts.map(f => { const v = d.dias[f].v[it.ind]; return `<b style="color:${fueraDeMeta(def, v) ? 'var(--danger-text)' : 'var(--ok)'};">${diaCorto(f)}: ${fmtNum(v)}</b>`; }).join(' · ')}</div>`;
+  }
+  function tarjetaRevision(it){
+    const hoy = hoyBogota();
+    const cab = `<h5>${escP(it.indNombre || it.ind)} · ${diaCorto(it.fecha)} <span class="ind-pq ${it.estado}">${PQ_ESTADO[it.estado] || it.estado}</span></h5>
+      <div class="rv-sub">${it.equipo ? 'Tripulación ' + escP(it.equipo) + ' · ' : ''}${escP(it.nombre || it.cedula)} (${escP(it.cedula)}) · valor ${fmtNum(it.valor)}${unidadTxt(it.regla && it.regla.unidad)} · ${escP(metaTexto(it.regla))}${it.enviadoEn ? ' · enviado ' + new Date(it.enviadoEn).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</div>`;
+    if (it.estado === 'reclamo'){
+      return `<div class="rv-card" data-card="${escP(it.id)}">${cab}
+        <div class="ind-warn">Dice que el dato está mal: «${escP(it.reclamo || '')}»</div>
+        <div class="rv-actions"><textarea placeholder="Comentario para quien reclamó (obligatorio si mantienes el dato)"></textarea>
+          <button class="btn-secondary" data-act="aceptar" style="flex:none; padding:8px 12px; font-size:12px;">Aceptar: el dato se corrige</button>
+          <button class="btn-secondary" data-act="mantener" style="flex:none; padding:8px 12px; font-size:12px;">Mantener el dato y que haga el 5 Porqués</button></div></div>`;
+    }
+    const cadena = `<ol class="rv-chain">${(it.porques || []).map((p, i, a) => `<li class="${i === a.length - 1 ? 'raiz' : ''}">${escP(p)}</li>`).join('')}</ol>`;
+    const cuerpo = `<div style="font-size:13px;"><b>Problema:</b> ${escP(it.problema || '')}</div>${cadena}
+      <div style="font-size:13px;"><b>Causa raíz:</b> ${escP(it.causa || '')}</div>
+      <div style="font-size:13px; margin-top:4px;"><b>Acción:</b> ${escP((it.accion || {}).que || '')} · <b>${escP((it.accion || {}).quien || '')}</b> · para el ${escP((it.accion || {}).cuando || '')}</div>`;
+    if (it.estado === 'aprobado'){
+      const vencida = (it.accion || {}).cuando && it.accion.cuando <= hoy;
+      return `<div class="rv-card" data-card="${escP(it.id)}">${cab}${cuerpo}
+        ${it.revision ? `<div class="ind-meter" style="margin-top:6px;">Calidad ${it.revision.calidad}/4 · revisó ${escP(it.revision.por || '')}</div>` : ''}${valoresDespues(it)}
+        <div class="rv-actions"><textarea placeholder="Comentario del cierre (opcional)"></textarea>
+          <button class="btn-secondary" data-act="eficaz" style="flex:none; padding:8px 12px; font-size:12px;">${vencida ? 'La acción funcionó' : 'Funcionó (antes de la fecha)'}</button>
+          <button class="btn-secondary" data-act="noeficaz" style="flex:none; padding:8px 12px; font-size:12px;">No funcionó</button></div></div>`;
+    }
+    return `<div class="rv-card" data-card="${escP(it.id)}">${cab}${cuerpo}
+      <div class="rv-crit">${CRITERIOS_PQ.map(c => `<label><input type="checkbox"> ${escP(c)}</label>`).join('')}</div>
+      <div class="rv-actions"><span class="rv-score">Calidad: 0/4</span><textarea placeholder="Comentario (obligatorio si lo devuelves)"></textarea>
+        <button class="btn-primary" data-act="aprobar" style="flex:none; width:auto; padding:8px 18px; font-size:12.5px; box-shadow:none;">Aprobar</button>
+        <button class="btn-secondary" data-act="devolver" style="flex:none; padding:8px 12px; font-size:12px;">Devolver</button></div></div>`;
+  }
+  function pintarRevision(){
+    const { items, host } = IND.pq;
+    const rec = items.filter(i => i.estado === 'reclamo'), rev = items.filter(i => i.estado === 'enviado'), seg = items.filter(i => i.estado === 'aprobado');
+    const orden = (a, b) => (a.enviadoEn || '').localeCompare(b.enviadoEn || '');
+    const sec = (t, arr, vacio) => `<div class="mi-sec" style="margin-top:14px;">${t} (${arr.length})</div>${arr.length ? arr.sort(orden).map(tarjetaRevision).join('') : `<div class="ind-meter" style="margin-bottom:8px;">${vacio}</div>`}`;
+    host.innerHTML = `<div class="filters" style="margin-bottom:6px;"><button class="btn-secondary" data-act="recargar" style="flex:none; padding:7px 12px; font-size:12px;">Actualizar</button><span class="ind-meter">Los 5 Porqués llegan aquí cuando el responsable los envía. Aprobar exige criterio: marca lo que cumple.</span></div>
+      ${sec('Reclamos del dato', rec, 'No hay reclamos.')}${sec('Por revisar', rev, 'No hay 5 Porqués esperando revisión.')}${sec('Aprobados: verificar si funcionó', seg, 'Todavía no hay acciones aprobadas.')}`;
+    host.onclick = (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      if (b.dataset.act === 'recargar'){ renderRevisionPanel(host, IND.pq.modo); return; }
+      const card = b.closest('[data-card]'); if (card) accionRevision(card.dataset.card, b.dataset.act, card, b);
+    };
+    host.onchange = (e) => {
+      const card = e.target.closest('[data-card]'); if (!card) return;
+      const n = card.querySelectorAll('.rv-crit input:checked').length, s = card.querySelector('.rv-score'); if (s) s.textContent = `Calidad: ${n}/4`;
+    };
+  }
+  // Copia el estado en el documento de indicadores de cada miembro (la consulta sigue costando 1 lectura)
+  function propagarEstadoPq(batch, it, estado){
+    (it.miembros && it.miembros.length ? it.miembros : [it.cedula]).forEach(m => {
+      batch.set(doc(colIndicadores, `${m}_${mesDe(it.fecha)}`), { dias: { [it.fecha]: { pq: { [it.ind]: estado } } } }, { merge: true });
+    });
+  }
+  async function accionRevision(id, act, card, boton){
+    const it = IND.pq.items.find(x => x.id === id); if (!it) return;
+    const comentario = (card.querySelector('textarea') || {}).value ? card.querySelector('textarea').value.trim() : '';
+    const criterios = [...card.querySelectorAll('.rv-crit input')].map(c => c.checked);
+    const quien = (currentUser && currentUser.name) || '';
+    const ahora = new Date().toISOString();
+    const rev = { por: quien, en: ahora, comentario, criterios, calidad: criterios.filter(Boolean).length };
+    let upd, estado;
+    if (act === 'aprobar'){ estado = 'aprobado'; upd = { estado, revision: rev }; }
+    else if (act === 'devolver' || act === 'mantener'){
+      if (!comentario){ alert('Escribe qué debe corregir o por qué se mantiene el dato.'); return; }
+      estado = 'devuelto'; upd = { estado, revision: { ...rev, tipo: act === 'mantener' ? 'reclamo_rechazado' : 'devuelto' } };
+    }
+    else if (act === 'aceptar'){ estado = 'anulado'; upd = { estado, revision: rev }; }
+    else if (act === 'eficaz' || act === 'noeficaz'){ estado = 'cerrado'; upd = { estado, cierre: { eficaz: act === 'eficaz', por: quien, en: ahora, comentario } }; }
+    else return;
+    boton.disabled = true;
+    try {
+      const batch = writeBatch(db);
+      batch.update(doc(colPorques, id), upd);
+      propagarEstadoPq(batch, it, estado);
+      await batch.commit();
+      Object.assign(it, upd);
+      if (estado !== 'aprobado') IND.pq.items = IND.pq.items.filter(x => x.id !== id);
+      delete IND.cache[selectedCD + '|' + mesDe(it.fecha)];
+      pintarRevision();
+    } catch (e){ console.error('No se pudo guardar la revisión:', e); boton.disabled = false; alert('No se pudo guardar. Intenta de nuevo.'); }
+  }
+  function abrirRevisionLider(){
+    const modal = document.getElementById('modalOverlay'), box = document.getElementById('modalBox');
+    box.className = 'modal-box wide';
+    box.innerHTML = '<div style="display:flex; align-items:center; margin-bottom:10px;"><h3 class="modal-title" style="margin:0;">5 Porqués por revisar</h3><button class="pv-link" id="rvCerrar" style="margin-left:auto;">Cerrar</button></div><div id="rvLiderHost"></div>';
+    modal.hidden = false;
+    document.getElementById('rvCerrar').onclick = () => { modal.hidden = true; box.className = 'modal-box'; };
+    renderRevisionPanel(document.getElementById('rvLiderHost'), 'lider');
+  }
+  document.getElementById('btnLeaderPorques').addEventListener('click', abrirRevisionLider);
+
+  new MutationObserver(() => {
+    const m = document.getElementById('modalOverlay');
+    if (m.hidden) document.getElementById('modalBox').classList.remove('wide');
+  }).observe(document.getElementById('modalOverlay'), { attributes: true, attributeFilter: ['hidden'] });
+
+  // ================= Mi indicador (pantalla pública, solo cédula) =================
+  // Costo por consulta: 1 getDoc (2 a inicio de mes, para completar el historial).
+  // Nunca abre listeners ni lee colecciones.
+  const MI = { ced: '', doc: null, dias: {}, defs: {}, fechas: [], cargando: false };
+
+  function miDefsOrdenadas(){ return clavesOrdenadas(MI.defs); }
+  // Quién debe responder el 5 Porqués de un indicador de esta persona
+  function miResponsable(def){
+    const d = MI.doc;
+    if (def.resp === 'RR' && d.rr) return { ced: d.rr, nombre: d.rrNombre || 'tu RR', equipo: d.tripulacion || d.cedula };
+    return { ced: d.cedula, nombre: d.nombre, equipo: d.cedula };
+  }
+  function miEventos(){
+    const ev = [];
+    MI.fechas.slice(0, 7).forEach(f => {
+      const day = MI.dias[f] || {};
+      miDefsOrdenadas().forEach(k => {
+        const v = (day.v || {})[k], def = MI.defs[k];
+        if (v == null || !fueraDeMeta(def, v)) return;
+        ev.push({ fecha: f, clave: k, def, valor: v, estado: (day.pq || {})[k] || '', resp: miResponsable(def) });
+      });
+    });
+    return ev;
+  }
+
+  async function miBuscar(){
+    const input = document.getElementById('miCedula'), msg = document.getElementById('miMsg'), btn = document.getElementById('miBuscar');
+    const ced = input.value.replace(/\D/g, '');
+    if (ced.length < 5){ msg.innerHTML = '<div class="msg err">Escribe tu número de cédula.</div>'; return; }
+    msg.innerHTML = ''; btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Buscando…';
+    try {
+      const hoy = hoyBogota(), mes = mesDe(hoy);
+      const s1 = await getDoc(doc(colIndicadores, `${ced}_${mes}`));
+      const docs = s1.exists() ? [s1.data()] : [];
+      if (!s1.exists() || parseInt(hoy.slice(8, 10), 10) <= 7){
+        const s0 = await getDoc(doc(colIndicadores, `${ced}_${mesDe(sumarDiasISO(mes + '-01', -1))}`));
+        if (s0.exists()) docs.unshift(s0.data());
+      }
+      if (!docs.length){ msg.innerHTML = '<div class="msg err">Todavía no hay indicadores cargados para la cédula ' + escP(ced) + '. Si crees que debería haberlos, avisa a tu líder.</div>'; return; }
+      MI.ced = ced; MI.doc = docs[docs.length - 1];
+      MI.dias = Object.assign({}, ...docs.map(d => d.dias || {}));
+      MI.defs = {}; docs.forEach(d => Object.entries(d.defs || {}).forEach(([k, v]) => { MI.defs[k] = { ...(MI.defs[k] || {}), ...v }; }));
+      MI.fechas = Object.keys(MI.dias).filter(f => MI.dias[f] && MI.dias[f].v && Object.keys(MI.dias[f].v).length).sort().reverse();
+      if (!MI.fechas.length){ msg.innerHTML = '<div class="msg err">Todavía no hay valores cargados para ti.</div>'; return; }
+      miPintar();
+    } catch (e){
+      console.error('Error consultando indicadores:', e);
+      msg.innerHTML = '<div class="msg err">No se pudo conectar con la base de datos en este momento. Intenta de nuevo en unos segundos.</div>';
+    } finally { btn.disabled = false; btn.textContent = txt; }
+  }
+
+  function miPintar(){
+    const d = MI.doc, ult = MI.fechas[0], dayU = MI.dias[ult] || { v: {} };
+    document.getElementById('miForm').hidden = true;
+    const claves = miDefsOrdenadas();
+    const tiles = claves.filter(k => (dayU.v || {})[k] != null).map(k => {
+      const def = MI.defs[k], v = dayU.v[k], fuera = fueraDeMeta(def, v);
+      return `<div class="mi-tile ${!def.op ? '' : (fuera ? 'rojo' : 'verde')}"><div class="nm"><b>${escP(def.nombre)}</b><span>${escP(metaTexto(def))}${def.resp === 'RR' && d.tripulacion ? ' · tripulación ' + escP(d.tripulacion) : ''}</span></div>
+        <div class="val">${fmtNum(v)}${unidadTxt(def.unidad)}<small>${!def.op ? '' : (fuera ? 'FUERA DE META' : 'EN META')}</small></div></div>`;
+    }).join('');
+    const hist = claves.map(k => {
+      const def = MI.defs[k], dias = MI.fechas.slice(0, 14).reverse().filter(f => (MI.dias[f].v || {})[k] != null);
+      if (!dias.length) return '';
+      return `<div class="mi-hist"><div class="t">${escP(def.nombre)}</div><div class="mi-dots">${dias.map((f, i) => { const v = MI.dias[f].v[k]; const c = !def.op ? '' : (fueraDeMeta(def, v) ? 'r' : 'v'); return `<span class="mi-dot ${c} ${i === dias.length - 1 ? 'last' : ''}" title="${diaCorto(f)}: ${fmtNum(v)}${unidadTxt(def.unidad)}"></span>`; }).join('')}</div></div>`;
+    }).join('');
+    const eventos = miEventos();
+    const evHtml = eventos.length ? eventos.map((ev, i) => {
+      const yo = ev.resp.ced === MI.ced;
+      let accion = '';
+      if (ev.estado === '' && yo) accion = `<button class="mi-btn" data-ev="${i}">Hacer el 5 Porqués</button>`;
+      else if (ev.estado === '') accion = `<div class="note" style="margin:0;">Le toca a <b>${escP(ev.resp.nombre)}</b> hacer el 5 Porqués. Puedes ayudarle con lo que viste en ruta.</div>`;
+      else if (ev.estado === 'devuelto' && yo) accion = `<div class="note">Tu líder lo devolvió con comentarios. Ábrelo para corregirlo.</div><button class="mi-btn" data-ev="${i}">Corregir el 5 Porqués</button>`;
+      else accion = `<div>${pqPill(ev.estado)}${ev.estado === 'enviado' ? ' <span style="font-size:12px; color:var(--text-faint);">Tu líder lo está revisando.</span>' : ''}${ev.estado === 'reclamo' ? ' <span style="font-size:12px; color:var(--text-faint);">Tu líder está revisando el dato.</span>' : ''}${ev.estado === 'anulado' ? ' <span style="font-size:12px; color:var(--text-faint);">Se corrigió el dato.</span>' : ''}</div>`;
+      return `<div class="mi-ev"><b>${escP(ev.def.nombre)}</b><div class="s">${escP(diaLargo(ev.fecha))} · ${fmtNum(ev.valor)}${unidadTxt(ev.def.unidad)} (${escP(metaTexto(ev.def))})</div>${accion}</div>`;
+    }).join('') : '<div class="mi-tile verde" style="justify-content:center;"><b style="font-size:13.5px;">Ningún indicador fuera de meta en los últimos 7 días. ¡Sigue así!</b></div>';
+    const box = document.getElementById('miResult');
+    box.hidden = false;
+    box.innerHTML = `<div class="mi-head"><h1>${escP(d.nombre || MI.ced)}</h1><p>C.C. ${escP(MI.ced)}${d.rol ? ' · ' + escP(d.rol) : ''}${d.tripulacion ? ' · tripulación ' + escP(d.tripulacion) : ''}</p></div>
+      <div class="mi-sec">Tu resultado del ${escP(diaLargo(ult))}</div>${tiles || '<div class="mi-note">No hay valores ese día.</div>'}
+      <div class="mi-sec">Últimos 14 días <span style="text-transform:none; letter-spacing:0; font-weight:500;">(verde en meta · rojo fuera)</span></div>${hist}
+      <div class="mi-sec">Fuera de meta en los últimos 7 días</div>${evHtml}
+      <button class="mi-btn sec" id="miOtra" style="margin-top:18px;">Consultar otra cédula</button>
+      <div class="mi-note">Aquí solo se ven los indicadores de la persona de esta cédula${d.tripulacion ? ' y de su tripulación' : ''}.</div>`;
+    box.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => abrirAsistentePq(eventos[+b.dataset.ev]));
+    document.getElementById('miOtra').onclick = miReset;
+  }
+  function miReset(){
+    MI.doc = null;
+    document.getElementById('miResult').hidden = true; document.getElementById('miResult').innerHTML = '';
+    document.getElementById('miForm').hidden = false; document.getElementById('miMsg').innerHTML = '';
+    const i = document.getElementById('miCedula'); i.value = ''; i.focus();
+  }
+
+  // ---------- Asistente 5 Porqués ----------
+  const PALABRAS_CULPA = /por culpa|no quiso|flojer|flojo|descuid|irresponsab|negligen|no le import|no le dio la gana|incompeten|vago/i;
+  const ACCION_VAGA = /estar mas atent|estar más atent|recordar|recordarles|concientiz|ser mas cuidados|ser más cuidados|tener mas cuidado|tener más cuidado|poner mas atencion|poner más atención/i;
+  const textoNorm = (t) => normTxt(t).replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const PASOS_PQ = ['dato', 'problema', 'porques', 'raiz', 'accion', 'resumen'];
+
+  async function abrirAsistentePq(ev){
+    const d = MI.doc;
+    const id = idPorque(d.cd, ev.resp.equipo, ev.fecha, ev.clave);
+    const W = {
+      ev, id, paso: 'dato', i: 0, datoOk: null, reclamo: '', problema: '', porques: [], raiz: '', verif: false,
+      accion: { que: '', quien: d.nombre || '', cuando: sumarDiasISO(hoyBogota(), 7) }, prev: null, error: '', aviso: '',
+    };
+    const overlay = document.createElement('div');
+    overlay.className = 'pq-overlay'; overlay.innerHTML = '<div class="pq-sheet"><div class="mi-note">Abriendo…</div></div>';
+    document.getElementById('screenIndicador').appendChild(overlay);
+    const sheet = () => overlay.querySelector('.pq-sheet');
+    const cerrar = () => overlay.remove();
+    let existente = null;
+    try { const s = await getDoc(doc(colPorques, id)); if (s.exists()) existente = s.data(); }
+    catch (e){ console.error('No se pudo abrir el 5 Porqués:', e); sheet().innerHTML = '<p class="lead">No se pudo conectar. Intenta de nuevo en unos segundos.</p><button class="mi-btn sec" id="pqX">Cerrar</button>'; document.getElementById('pqX').onclick = cerrar; return; }
+    if (existente && !['devuelto'].includes(existente.estado)){
+      sheet().innerHTML = `<h2>Ya está enviado</h2><p class="lead">Este 5 Porqués ya lo envió ${escP(existente.nombre || 'tu equipo')}. Estado: ${pqPill(existente.estado)}</p><button class="mi-btn sec" id="pqX">Cerrar</button>`;
+      document.getElementById('pqX').onclick = () => { cerrar(); miPintar(); };
+      MI.dias[ev.fecha] = MI.dias[ev.fecha] || {}; MI.dias[ev.fecha].pq = { ...(MI.dias[ev.fecha].pq || {}), [ev.clave]: existente.estado };
+      return;
+    }
+    const claveBorrador = 'adhPq_' + id;
+    if (existente){
+      W.prev = existente; W.datoOk = true; W.problema = existente.problema || ''; W.porques = (existente.porques || []).slice();
+      W.raiz = existente.causa || ''; W.accion = { ...W.accion, ...(existente.accion || {}) }; W.paso = 'problema';
+    } else {
+      try { const b = JSON.parse(localStorage.getItem(claveBorrador) || 'null'); if (b && b.paso){ Object.assign(W, b, { ev, id, prev: null }); W.aviso = 'Recuperé lo que ya habías escrito.'; } } catch (e){ /* sin borrador */ }
+    }
+    const guardarBorrador = () => { try { const { ev: _e, prev: _p, error: _r, aviso: _a, _avisado: _v1, _vaga: _v2, ...resto } = W; localStorage.setItem(claveBorrador, JSON.stringify(resto)); } catch (e){ /* almacenamiento no disponible */ } };
+    const idx = () => PASOS_PQ.indexOf(W.paso);
+    const prog = () => `<div class="pq-top"><div class="pq-prog">${PASOS_PQ.map((p, i) => `<i class="${i <= idx() ? 'on' : ''}"></i>`).join('')}</div><button class="x" id="pqX" aria-label="Cerrar">×</button></div>`;
+    const hecho = () => `El <b>${escP(diaLargo(ev.fecha))}</b>, <b>${escP(ev.def.nombre)}</b> fue <b>${fmtNum(ev.valor)}${unidadTxt(ev.def.unidad)}</b> y la meta es <b>${escP(metaTexto(ev.def).replace('Meta: ', ''))}</b>${d.tripulacion && ev.def.resp === 'RR' ? ' (tripulación ' + escP(d.tripulacion) + ')' : ''}.`;
+    const cadena = (n) => { const arr = n == null ? W.porques : W.porques.slice(0, n); return arr.length ? `<ol class="pq-chain">${arr.map((p, i) => `<li><b>Porqué ${i + 1}:</b> ${escP(p)}</li>`).join('')}</ol>` : ''; };
+    const alerta = () => (W.error ? `<div class="pq-err">${escP(W.error)}</div>` : '') + (W.aviso ? `<div class="pq-warn">${escP(W.aviso)}</div>` : '');
+    const ir = (p) => { W.paso = p; W.error = ''; W.aviso = ''; guardarBorrador(); pintar(); };
+    const GUIA = [
+      'Piensa en lo que pasó en la operación: carga, ruta, cliente, vehículo, información, tiempos.',
+      'Ahora busca qué hizo posible lo anterior. Sigue con hechos, no con suposiciones.',
+      'Vas por la mitad. Si ya llegaste a algo que se arregla con una regla, un proceso o una condición, puede ser la raíz.',
+      'Casi llegas. Sigue preguntando hasta encontrar algo que puedas corregir.',
+      'Última pregunta: lo que respondas aquí debe ser la causa raíz.',
+    ];
+
+    function pintar(){
+      const s = sheet(); let h = prog();
+      if (W.paso === 'dato'){
+        h += `<h2>1. ¿El dato es correcto?</h2><div class="pq-fact">${hecho()}</div>
+          <p class="lead">Antes de buscar causas confirma que el número refleja lo que pasó. Si hay un error en el dato, se lo avisas a tu líder y él lo revisa.</p>${alerta()}
+          <div id="pqRecl" ${W.datoOk === false ? '' : 'hidden'}><label class="f">¿Qué está mal en el dato?</label><textarea id="pqReclTxt" placeholder="Ej. Ese día la ruta no salió a Villavicencio centro, el rechazo es de otra tripulación.">${escP(W.reclamo)}</textarea></div>
+          <div class="pq-row" id="pqRowDato">${W.datoOk === false ? '<button class="mi-btn" id="pqEnviarRecl">Enviar reclamo a mi líder</button>' : '<button class="mi-btn sec" id="pqNo">No, hay un error</button><button class="mi-btn" id="pqSi">Sí, es correcto</button>'}</div>
+          ${W.datoOk === false ? '<button class="pq-back" id="pqVolverDato">Mejor sí es correcto</button>' : ''}`;
+      } else if (W.paso === 'problema'){
+        if (!W.problema) W.problema = `${diaLargo(ev.fecha)}: ${ev.def.nombre} fue ${fmtNum(ev.valor)}${unidadTxt(ev.def.unidad)} (meta ${metaTexto(ev.def).replace('Meta: ', '')}). `;
+        h += `<h2>2. Describe el problema</h2>${W.prev && W.prev.revision ? `<div class="pq-warn" style="margin:0 0 10px;">Comentario de tu líder: «${escP(W.prev.revision.comentario || '')}»</div>` : ''}<div class="pq-fact">${hecho()}</div>
+          <label class="f">¿Qué pasó, dónde y con qué?</label><textarea id="pqProb">${escP(W.problema)}</textarea>
+          <p class="pq-tip">Solo hechos: ruta, cliente, producto, hora. Sin culpar a nadie.</p>${alerta()}
+          <div class="pq-row"><button class="mi-btn" id="pqSig">Siguiente</button></div><button class="pq-back" id="pqAtras">Atrás</button>`;
+      } else if (W.paso === 'porques'){
+        const i = W.i, n = i + 1, previo = i === 0 ? W.problema : W.porques[i - 1];
+        const actual = W.porques[i] || '';
+        h += `<h2>3. Porqué ${n} de 5</h2>${cadena(Math.max(0, i - 1))}
+          <div class="pq-fact">${i === 0 ? '<b>Problema:</b> ' : '<b>Porqué ' + i + ':</b> '}${escP(previo)}</div>
+          <label class="f">${i === 0 ? '¿Por qué ocurrió esto?' : '¿Por qué pasó eso?'}</label><textarea id="pqWhy">${escP(actual)}</textarea>
+          <p class="pq-tip">${GUIA[i]}</p>${alerta()}
+          <div class="pq-row">${i >= 2 ? '<button class="mi-btn sec" id="pqRaiz">Esta es la causa raíz</button>' : ''}${i < 4 ? `<button class="mi-btn" id="pqMas">Porqué ${n + 1} →</button>` : '<button class="mi-btn" id="pqRaiz">Esta es la causa raíz</button>'}</div><button class="pq-back" id="pqAtras">Atrás</button>`;
+      } else if (W.paso === 'raiz'){
+        if (!W.raiz) W.raiz = W.porques[W.porques.length - 1] || '';
+        const lectura = [W.raiz].concat(W.porques.slice(0, -1).reverse()).concat([W.problema]);
+        h += `<h2>4. Confirma la causa raíz</h2><p class="lead">Una buena causa raíz es algo que puedes cambiar con una regla, un proceso o una condición, y si lo corriges el problema no vuelve.</p>
+          <label class="f">Causa raíz</label><textarea id="pqRaizTxt">${escP(W.raiz)}</textarea>
+          <label class="f">Léela al revés</label><div class="pq-reverse">${lectura.map((t, i) => (i ? '→ por eso ' : '') + escP(t)).join('<br>')}</div>
+          <label class="pq-check"><input type="checkbox" id="pqVerif" ${W.verif ? 'checked' : ''}> Leída al revés tiene sentido, y si la corrijo el problema no debería repetirse.</label>${alerta()}
+          <div class="pq-row"><button class="mi-btn" id="pqSig">Siguiente</button></div><button class="pq-back" id="pqAtras">Atrás</button>`;
+      } else if (W.paso === 'accion'){
+        h += `<h2>5. ¿Qué vas a hacer?</h2><p class="lead">Una acción concreta que ataque la causa raíz. Dile qué, quién y para cuándo.</p>
+          <label class="f">Qué se va a hacer</label><textarea id="pqQue" placeholder="Ej. Confirmar por teléfono con el cliente el día anterior que habrá quien reciba.">${escP(W.accion.que)}</textarea>
+          <label class="f">Quién lo hace</label><input type="text" id="pqQuien" value="${escP(W.accion.quien)}" maxlength="60">
+          <label class="f">Para qué fecha</label><input type="date" id="pqCuando" value="${escP(W.accion.cuando)}" min="${hoyBogota()}" max="${sumarDiasISO(hoyBogota(), 30)}">
+          <p class="pq-tip">Cuando llegue esa fecha tu líder revisará en los indicadores si funcionó.</p>${alerta()}
+          <div class="pq-row"><button class="mi-btn" id="pqSig">Revisar y enviar</button></div><button class="pq-back" id="pqAtras">Atrás</button>`;
+      } else if (W.paso === 'resumen'){
+        h += `<h2>6. Revisa y envía</h2><div class="pq-fact">${hecho()}</div>
+          <div class="pq-fact"><b>Problema:</b> ${escP(W.problema)}</div>${cadena()}
+          <div class="pq-fact"><b>Causa raíz:</b> ${escP(W.raiz)}</div><div class="pq-fact"><b>Acción:</b> ${escP(W.accion.que)}<br><b>${escP(W.accion.quien)}</b> · para el ${escP(W.accion.cuando)}</div>${alerta()}
+          <div class="pq-row"><button class="mi-btn" id="pqEnviar">Enviar a mi líder</button></div><button class="pq-back" id="pqAtras">Corregir algo</button>`;
+      } else if (W.paso === 'fin'){
+        h = `<div class="pq-top"><div class="pq-prog">${PASOS_PQ.map(() => '<i class="on"></i>').join('')}</div></div><h2>${W.datoOk === false ? 'Reclamo enviado' : 'Listo, quedó enviado'}</h2>
+          <p class="lead">${W.datoOk === false ? 'Tu líder va a revisar el dato y te avisará aquí mismo. Vuelve a consultar con tu cédula en uno o dos días.' : 'Tu líder lo va a revisar. Si necesita ajustes, lo verás aquí con sus comentarios. Gracias por tomarte el tiempo de buscar la causa.'}</p><button class="mi-btn" id="pqListo">Volver a mis indicadores</button>`;
+      }
+      s.innerHTML = h;
+      enlazar();
+    }
+
+    async function enviar(tipo){
+      const estado = tipo === 'reclamo' ? 'reclamo' : 'enviado';
+      const miembros = (ev.def.resp === 'RR' && d.equipo && d.equipo.length) ? d.equipo : [d.cedula];
+      const ahora = new Date().toISOString();
+      const data = {
+        cd: d.cd, fecha: ev.fecha, mes: mesDe(ev.fecha), ind: ev.clave, indNombre: ev.def.nombre, valor: ev.valor,
+        regla: { op: ev.def.op, meta: ev.def.meta, unidad: ev.def.unidad || '' }, resp: ev.def.resp, equipo: ev.resp.equipo === d.cedula ? '' : ev.resp.equipo,
+        cedula: MI.ced, nombre: d.nombre || '', miembros, estado, datoOk: tipo !== 'reclamo',
+        reclamo: tipo === 'reclamo' ? W.reclamo : '', problema: W.problema, porques: W.porques, causa: W.raiz, accion: W.accion,
+        enviadoEn: ahora, intento: ((W.prev && W.prev.intento) || 0) + 1,
+        revisiones: ((W.prev && W.prev.revisiones) || []).concat(W.prev && W.prev.revision ? [W.prev.revision] : []),
+      };
+      const batch = writeBatch(db);
+      batch.set(doc(colPorques, id), data);
+      miembros.forEach(m => batch.set(doc(colIndicadores, `${m}_${mesDe(ev.fecha)}`), { dias: { [ev.fecha]: { pq: { [ev.clave]: estado } } } }, { merge: true }));
+      await batch.commit();
+      try { localStorage.removeItem(claveBorrador); } catch (e){ /* nada */ }
+      MI.dias[ev.fecha] = MI.dias[ev.fecha] || {}; MI.dias[ev.fecha].pq = { ...(MI.dias[ev.fecha].pq || {}), [ev.clave]: estado };
+      W.paso = 'fin'; pintar();
+    }
+
+    function enlazar(){
+      const $ = (q) => sheet().querySelector(q);
+      const x = $('#pqX'); if (x) x.onclick = cerrar;
+      const atras = $('#pqAtras');
+      if (atras) atras.onclick = () => {
+        if (W.paso === 'problema') ir('dato');
+        else if (W.paso === 'porques'){ if (W.i > 0){ W.porques[W.i] = ($('#pqWhy') || {}).value || ''; W.i--; ir('porques'); } else ir('problema'); }
+        else if (W.paso === 'raiz'){ W.raiz = ($('#pqRaizTxt') || {}).value || W.raiz; W.i = Math.max(0, W.porques.length - 1); ir('porques'); }
+        else if (W.paso === 'accion') ir('raiz');
+        else if (W.paso === 'resumen') ir('accion');
+      };
+      if (W.paso === 'dato'){
+        if ($('#pqSi')) $('#pqSi').onclick = () => { W.datoOk = true; ir('problema'); };
+        if ($('#pqNo')) $('#pqNo').onclick = () => { W.datoOk = false; pintar(); const t = $('#pqReclTxt'); if (t) t.focus(); };
+        if ($('#pqVolverDato')) $('#pqVolverDato').onclick = () => { W.datoOk = null; pintar(); };
+        if ($('#pqEnviarRecl')) $('#pqEnviarRecl').onclick = async () => {
+          const t = ($('#pqReclTxt').value || '').trim();
+          if (t.length < 10){ W.reclamo = t; W.error = 'Cuéntanos qué está mal con un poco más de detalle (mínimo 10 letras).'; pintar(); return; }
+          W.reclamo = t; $('#pqEnviarRecl').disabled = true;
+          try { await enviar('reclamo'); } catch (e){ console.error('No se pudo enviar el reclamo:', e); W.error = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'; pintar(); }
+        };
+      } else if (W.paso === 'problema'){
+        $('#pqSig').onclick = () => {
+          W.problema = $('#pqProb').value.trim();
+          if (W.problema.length < 30){ W.error = 'Describe un poco más el problema: qué pasó, dónde y con qué (mínimo 30 letras).'; pintar(); return; }
+          W.i = 0; ir('porques');
+        };
+      } else if (W.paso === 'porques'){
+        const validar = () => {
+          const t = ($('#pqWhy').value || '').trim(); W.porques[W.i] = t;
+          const previo = W.i === 0 ? W.problema : W.porques[W.i - 1];
+          if (t.length < 12){ W.error = 'Escribe una respuesta más completa (mínimo 12 letras).'; W.aviso = ''; pintar(); return false; }
+          if (textoNorm(t) === textoNorm(previo)){ W.error = 'Esa respuesta repite lo anterior. Pregúntate de nuevo: ¿qué hizo posible eso?'; W.aviso = ''; pintar(); return false; }
+          W.error = ''; W.aviso = PALABRAS_CULPA.test(t) ? 'Ojo: busca la causa en el proceso o en la condición, no en una persona. Puedes seguir, pero tu líder lo va a revisar con ese criterio.' : '';
+          return true;
+        };
+        const avanzar = (fn) => () => {
+          if (!validar()) return;
+          if (W.aviso && !W._avisado){ W._avisado = true; guardarBorrador(); pintar(); return; }
+          W._avisado = false; fn();
+        };
+        if ($('#pqMas')) $('#pqMas').onclick = avanzar(() => { W.porques.length = W.i + 1; W.i++; ir('porques'); });
+        if ($('#pqRaiz')) $('#pqRaiz').onclick = avanzar(() => { W.porques.length = W.i + 1; W.raiz = W.porques[W.i]; ir('raiz'); });
+      } else if (W.paso === 'raiz'){
+        $('#pqSig').onclick = () => {
+          W.raiz = $('#pqRaizTxt').value.trim(); W.verif = $('#pqVerif').checked;
+          if (W.raiz.length < 12){ W.error = 'La causa raíz necesita al menos 12 letras.'; pintar(); return; }
+          if (!W.verif){ W.error = 'Léela al revés y confirma que tiene sentido antes de seguir.'; pintar(); return; }
+          ir('accion');
+        };
+      } else if (W.paso === 'accion'){
+        $('#pqSig').onclick = () => {
+          W.accion = { que: $('#pqQue').value.trim(), quien: $('#pqQuien').value.trim(), cuando: $('#pqCuando').value };
+          W.error = ''; W.aviso = '';
+          if (W.accion.que.length < 15){ W.error = 'Describe la acción con más detalle (mínimo 15 letras).'; pintar(); return; }
+          if (!W.accion.quien){ W.error = 'Escribe quién la va a hacer.'; pintar(); return; }
+          if (!W.accion.cuando || W.accion.cuando < hoyBogota()){ W.error = 'Elige una fecha desde hoy.'; pintar(); return; }
+          if (ACCION_VAGA.test(W.accion.que) && !W._vaga){ W._vaga = true; W.aviso = 'Esa acción suena general ("estar más atentos", "recordar"). Una buena acción cambia algo concreto: una regla, un paso o un recurso. Si ya es concreta, vuelve a tocar el botón.'; guardarBorrador(); pintar(); return; }
+          ir('resumen');
+        };
+      } else if (W.paso === 'resumen'){
+        $('#pqEnviar').onclick = async () => {
+          $('#pqEnviar').disabled = true; $('#pqEnviar').textContent = 'Enviando…';
+          try { await enviar('porques'); } catch (e){ console.error('No se pudo enviar el 5 Porqués:', e); W.error = 'No se pudo enviar. Revisa tu conexión: lo que escribiste sigue aquí.'; pintar(); }
+        };
+      } else if (W.paso === 'fin'){
+        $('#pqListo').onclick = () => { cerrar(); miPintar(); };
+      }
+    }
+    pintar();
+  }
+
+  function initMiIndicador(){
+    const sc = document.getElementById('screenIndicador');
+    document.getElementById('btnAbrirIndicador').addEventListener('click', () => {
+      screenSelect.hidden = true; sc.hidden = false; miReset();
+    });
+    document.getElementById('btnMiVolver').addEventListener('click', () => { sc.hidden = true; screenSelect.hidden = false; });
+    document.getElementById('miBuscar').addEventListener('click', miBuscar);
+    document.getElementById('miCedula').addEventListener('keydown', (e) => { if (e.key === 'Enter') miBuscar(); });
+  }
+  initMiIndicador();
 
   // ================= TAB Carnés QR: listado imprimible (integrado, no un artefacto aparte) =================
   // Se genera en vivo desde PEOPLE cada vez que se abre esta pestaña: si agregas, editas
@@ -3327,7 +5258,7 @@
   async function deleteColaborador(id){
     const p = PEOPLE.find(x => x.id === id);
     if (!p) return;
-    const tieneHistorial = ATTENDANCE_LOG.some(r => r.personId === id);
+    const tieneHistorial = await personaTieneAsistencias(id);
     const aviso = tieneHistorial
       ? `${p.nombre} tiene asistencias registradas. Su historial de asistencia se conservará (quedará como colaborador retirado en Adherencia), pero dejará de aparecer como designado en las rutinas. ¿Continuar?`
       : `¿Eliminar a ${p.nombre} de la base de colaboradores?`;
@@ -3356,14 +5287,16 @@
         <div class="modal-field"><label>Cargo</label><input type="text" id="mCargo" value="${existing ? existing.cargo : ''}"></div>
       </div>
       <div class="modal-row2">
-        <div class="modal-field"><label>CD</label><select id="mCd">${ALL_CDS.map(c=>`<option ${existing && existing.cd===c?'selected':''}>${c}</option>`).join('')}</select></div>
-        <div class="modal-field"><label>Grupo</label><select id="mGrupo">${ALL_GRUPOS.map(g=>`<option ${existing && existing.grupo===g?'selected':''}>${g}</option>`).join('')}</select></div>
+        <div class="modal-field"><label>CD</label><select id="mCd" ${existing ? 'disabled' : ''}>${ALL_CDS.map(c=>`<option ${existing && existing.cd===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="modal-field"><label>Grupo</label><select id="mGrupo" ${existing ? 'disabled' : ''}>${ALL_GRUPOS.map(g=>`<option ${existing && existing.grupo===g?'selected':''}>${g}</option>`).join('')}</select></div>
       </div>
       <div class="modal-field"><label>Pilar</label><select id="mPilar">${ALL_PILARES.map(pl=>`<option ${existing && existing.pilar===pl?'selected':''}>${pl}</option>`).join('')}</select></div>
       <div class="modal-field">
         <label>Rutinas de este grupo (automático, según el Grupo elegido arriba)</label>
         <div class="checkbox-grid" id="mRutinasPreview"></div>
       </div>
+      ${existing ? `<div class="hint-note" style="margin:-4px 0 12px;">El CD y el grupo se cambian desde <button type="button" class="pv-link" id="mMover" style="padding:0;">Mover…</button>: queda registrado con fecha y se puede deshacer.</div>` : ''}
+      ${existing && HIST.completo() && !ATTENDANCE_LOG.some(r => r.personId === existing.id) ? '<div style="margin-top:6px;"><button type="button" class="pv-link" id="mEliminar" style="color:var(--danger-text); padding:0;">Eliminar este registro (creado por error, sin asistencias)</button></div>' : ''}
       <div class="modal-actions">
         <button class="btn-secondary" id="mCancel">Cancelar</button>
         <button class="btn-primary" id="mSave" style="box-shadow:none;">Guardar</button>
@@ -3386,12 +5319,16 @@
 
     modal.hidden = false;
     document.getElementById('mCancel').onclick = () => modal.hidden = true;
+    const bMover = document.getElementById('mMover');
+    if (bMover) bMover.onclick = () => { modal.hidden = true; abrirMoverPV([existing.id], { tipo: 'grupo' }); };
+    const bElim = document.getElementById('mEliminar');
+    if (bElim) bElim.onclick = () => { modal.hidden = true; deleteColaborador(existing.id); };
     document.getElementById('mSave').onclick = async () => {
       const nombre = document.getElementById('mNombre').value.trim();
       const cedula = document.getElementById('mId').value.trim();
       if (!nombre || !cedula){ alert('Nombre y cédula son obligatorios.'); return; }
       const grupoSel = document.getElementById('mGrupo').value;
-      const payload = {
+      const payloadCompleto = {
         nombre,
         cargo: document.getElementById('mCargo').value.trim(),
         cd: document.getElementById('mCd').value,
@@ -3407,6 +5344,12 @@
         activo: existing ? existing.activo : true,
         turno: existing ? existing.turno : ''
       };
+      // Al editar, solo se guardan datos de identidad: CD, grupo, turno y estado
+      // se cambian desde "Mover…" / "Dar de baja" para que queden en el historial
+      // y no se pisen con una copia vieja de la persona.
+      const payload = existing
+        ? { nombre, cargo: payloadCompleto.cargo, dependencia: payloadCompleto.dependencia, pilar: payloadCompleto.pilar }
+        : payloadCompleto;
       const saveBtn = document.getElementById('mSave');
       saveBtn.disabled = true;
       try {
@@ -3883,6 +5826,7 @@
       editadoManual: true,
       cargadoPor: 'Registro manual',
     });
+    await HIST.refrescar([fecha], ['asistencias']);
   }
 
   function abrirModalAsistenciaManual(datos){
@@ -4322,6 +6266,7 @@
     const ahora = new Date().toISOString();
     let altas = 0, bajas = 0, incaps = 0;
     const cambios = [];
+    const fechasInc = [];
     for (const n of lista){
       const p = PEOPLE.find(x => x.id === n.cedula);
       if (n.tipo === 'ALTA'){
@@ -4352,8 +6297,10 @@
         cd: selectedCD, tipo: 'incapacidad', fecha: f, personId: n.cedula, nombre: (p && p.nombre) || n.nombre || '',
         justificada: !!n.justificada, motivo: n.motivo || '', registradoPor: quien, registradoEn: ahora,
       })));
+      fechasInc.push(...dias);
       incaps++;
     }
+    if (fechasInc.length) await HIST.refrescar(fechasInc, ['descansoEfectivo']);
     const partes = [];
     if (altas) partes.push(`${altas} alta${altas === 1 ? '' : 's'}`);
     if (bajas) partes.push(`${bajas} baja${bajas === 1 ? '' : 's'}`);
@@ -4468,7 +6415,7 @@
       const g = gruposIncapacidades().find(x => x.clave === b.dataset.delInc);
       if (!g || !confirm(`¿Quitar la incapacidad de ${g.nombre} (${g.desde}${g.hasta !== g.desde ? ' a ' + g.hasta : ''})? Las gráficas se recalculan.`)) return;
       b.disabled = true;
-      try { await Promise.all(g.ids.map(id => deleteDoc(doc(colDescansoEfectivo, id)))); }
+      try { await Promise.all(g.ids.map(id => deleteDoc(doc(colDescansoEfectivo, id)))); await HIST.refrescar(diasEntre(g.desde, g.hasta), ['descansoEfectivo']); }
       catch (err){ console.error(err); alert('No se pudo quitar. Inténtalo de nuevo.'); b.disabled = false; }
     });
     const ir = document.getElementById('btnIrNominas');
@@ -4682,6 +6629,7 @@
       disponible: formatoHHMM(f.minutos),
       rutinasExcusadas: RUTINAS_EXCUSABLES_DESCANSO,
     })));
+    await HIST.refrescar([fecha], ['descansoEfectivo']);
   }
 
   function renderAdherenciaPorPersona(){
@@ -6175,6 +8123,7 @@
           ${atajos.map(x => `<button class="fbar-chip ${(x.k === 'todo' && !FBAR.desde && !FBAR.hasta) || (activo && activo.k === x.k) ? 'on' : ''}" data-k="${x.k}">${x.t}</button>`).join('')}
         </div>
         <div class="fbar-sum">${resumen}</div>
+        <div class="fbar-sum hist-estado">${HIST.html()}</div>
       </div>`;
     document.querySelectorAll('.fbar-host').forEach(host => {
       host.innerHTML = html;
@@ -8264,7 +10213,7 @@
       actualizarCampana();
       const activeTab = document.querySelector('.admin-tab.active');
       const tabId = activeTab ? (activeTab.dataset.tab === 'adhHub' ? subAdhActual : activeTab.dataset.tab) : null;
-      if (tabId === 'tabColaboradores') renderColabTable();
+      if (tabId === 'tabColaboradores'){ if (!PV.drag && document.getElementById('modalOverlay').hidden) renderPersonas(); }
       else if (tabId === 'tabTurnos') renderTurnos();
       else if (tabId === 'tabAdherencia') renderAdherencia();
       else if (tabId === 'tabAdherenciaPersona') renderAdherenciaPorPersona();
